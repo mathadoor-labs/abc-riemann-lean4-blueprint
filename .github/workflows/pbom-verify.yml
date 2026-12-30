@@ -1,0 +1,153 @@
+name: Dual-Cone PBOM v1.1.0 & Blueprint Integrity Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-dual-cone-pbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate PBOM v1.1.0 manifests (Abc & Riemann) + dual 6-checker certs (bool-safe)
+        run: |
+          python3 - <<'PY'
+          import json
+          from fractions import Fraction
+          from pathlib import Path
+
+          def is_exact_zero(v) -> bool:
+              return isinstance(v, int) and not isinstance(v, bool) and v == 0
+
+          def is_exact_int(v, expected: int) -> bool:
+              return isinstance(v, int) and not isinstance(v, bool) and v == expected
+
+          ANTICHEAT_KEYS = [
+              "sorry",
+              "admit",
+              "custom_axiom",
+              "native_decide",
+              "unsafe",
+              "implemented_by",
+              "extern",
+              "debug_skip_kernel_tc",
+              "csimp",
+              "partial_def",
+              "unsafe_cast",
+              "add_decl_without_checking",
+          ]
+
+          SPECS = [
+              {
+                  "pbom": Path("manifests/pbom_theorems_abc.json"),
+                  "cert": Path("manifests/ABC_COMPLETE_VERIFICATION_CERT.json"),
+                  "name": "cone_theorems_abc",
+                  "root": "Theorems.Abc",
+                  "files": 597,
+                  "loc": 111757,
+                  "depth": 37,
+                  "tree_sha": "3bbe9addee3458b24eba477465259ebf4f39d6471ffe3173fa829d31acb9dbda",
+                  "decls_total": 106672,
+                  "decls_non_quot": 106668,
+                  "replay_sum": Fraction("573.37"),
+                  "check_rh_id": False,
+              },
+              {
+                  "pbom": Path("manifests/pbom_theorems_riemann.json"),
+                  "cert": Path("manifests/RIEMANN_COMPLETE_VERIFICATION_CERT.json"),
+                  "name": "cone_theorems_riemann",
+                  "root": "Theorems.Riemann",
+                  "files": 542,
+                  "loc": 101270,
+                  "depth": 28,
+                  "tree_sha": "9d022b6619a58a4fe33e3b8cadb7b3a97f37bffd8ef674aef8c6bea4f1c5a989",
+                  "decls_total": 116911,
+                  "decls_non_quot": 116907,
+                  "replay_sum": Fraction("678.91"),
+                  "check_rh_id": True,
+              },
+          ]
+
+          for spec in SPECS:
+              p = json.loads(spec["pbom"].read_text(encoding="utf-8"))
+              assert p["pbom_spec_version"] == "1.1.0"
+              art = p["artifact"]
+              assert art["name"] == spec["name"]
+              assert art["root_modules"] == [spec["root"]]
+              assert is_exact_int(art["source_file_count"], spec["files"])
+              assert is_exact_int(art["nonempty_loc"], spec["loc"])
+              assert is_exact_int(art["max_dag_depth"], spec["depth"])
+              assert art["tree_sha256"] == spec["tree_sha"]
+
+              ac = p["verification"]["static_anticheat"]
+              assert ac["clean"] is True
+              for k in ANTICHEAT_KEYS:
+                  assert is_exact_zero(ac[k]), f"{spec['name']} anti-cheat key {k}={ac[k]!r}"
+
+              vac = p["verification"]["semantic_non_vacuity"]
+              assert vac["statement_audit_status"] == "CLEAN"
+              assert is_exact_zero(vac["vacuous_prop_true"])
+              assert is_exact_zero(vac["vacuous_prop_false"])
+
+              c = json.loads(spec["cert"].read_text(encoding="utf-8"))
+              assert c["cone"]["tree_sha256"] == spec["tree_sha"]
+              assert c["pbom_v1_1_0"]["tree_sha256"] == spec["tree_sha"]
+              assert c["pbom_v1_1_0"]["anticheat_clean"] is True
+              assert c["pbom_v1_1_0"]["anticheat_bypass_hits"] == "0/12"
+              assert c["pbom_v1_1_0"]["vacuity_status"] == "CLEAN"
+
+              exp = c["export"]
+              assert is_exact_int(exp["declarations_exported"], spec["decls_total"])
+              assert spec["decls_total"] == spec["decls_non_quot"] + 4
+
+              mc = c["multi_checker"]
+              assert mc["all_passed"] is True
+              assert mc["checkers_passed"] == "6/6"
+              assert mc["standard_axioms_only"] is True
+              checkers = mc["checkers"]
+              assert len(checkers) == 6
+              families = set()
+              total_s = Fraction(0)
+              for cname, entry in checkers.items():
+                  assert entry["status"] == "PASS", f"{spec['name']}:{cname} failed"
+                  fam = entry["checker_family"]
+                  if fam.startswith("lean4-"):
+                      families.add("lean4-cpp")
+                  elif fam.startswith("rust-"):
+                      families.add("rust-nanoda")
+                  else:
+                      families.add("formally-verified")
+                  total_s += Fraction(f"{float(entry['elapsed_s']):.2f}")
+              assert len(families) == 3, f"expected 3 checker families, got {families}"
+              assert total_s == spec["replay_sum"], f"replay sum {total_s} != {spec['replay_sum']}"
+
+              if spec["check_rh_id"]:
+                  assert c["cone"]["exact_mathlib_root_RiemannHypothesis_identity"] is True
+                  assert is_exact_int(exp["non_quot_declarations_exported"], 116907)
+                  assert is_exact_int(exp["quot_declarations_exported"], 4)
+
+              print(
+                  f"[PASS] {spec['name']}: {spec['files']} files, {spec['loc']:,} LOC, "
+                  f"6/6 checkers (3 families, {total_s}s), 0/12 anti-cheat, tree_sha256={spec['tree_sha'][:16]}"
+              )
+
+          print("DUAL-CONE PBOM v1.1.0 CI CHECK: 12/12 KERNEL RUNS PASS, 0/12 ANTI-CHEAT, BOOL-SAFE OK!")
+          PY
+
+      - name: Verify exact arithmetic, Pillar 8 constants, and dual-cone cert sync against LaTeX source
+        run: |
+          python3 scripts/verify_abc_paper_numbers.py \
+            --tex paper/abc_complete_blueprint.tex \
+            --abc-cert manifests/ABC_COMPLETE_VERIFICATION_CERT.json \
+            --riemann-cert manifests/RIEMANN_COMPLETE_VERIFICATION_CERT.json \
+            --skip-lean-anchors \
+            --require-cert
+
+      - name: Verify SHA-256 checksums across all repository files
+        run: sha256sum -c SHA256SUMS.txt

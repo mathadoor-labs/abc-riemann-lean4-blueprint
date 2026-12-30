@@ -1,0 +1,28 @@
+# Python bytecode & tool caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# TeX intermediate build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local Lean build caches & large NDJSON exports (never committed)
+.lake/
+*.olean
+*.ilean
+*.ndjson
+*.tar.gz
+
+# Editor / OS clutter
+.DS_Store
+*.swp
+*~

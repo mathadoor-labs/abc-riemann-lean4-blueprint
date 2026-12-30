@@ -1,0 +1,194 @@
+{
+  "certificate_type": "ABC_COMPLETE_MINIMAL_CONE_MULTI_CHECKER_AND_PBOM_V1_1_0",
+  "generated_utc": "2026-12-29T08:21:08Z",
+  "host": {
+    "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "cpu_count": 24,
+    "gpu_vram_used_mib": 0
+  },
+  "upstream": {
+    "repo": "lsernau/abc-lean",
+    "commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "license": "Apache-2.0",
+    "pre_extract": {
+      "repo_path": "external/abc-lean",
+      "git_head": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "git_status_porcelain": "",
+      "zero_byte_mutation_verified": true,
+      "checked_utc": "2026-12-29T08:03:42Z"
+    },
+    "post_verify": {
+      "repo_path": "external/abc-lean",
+      "git_head": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+      "git_status_porcelain": "",
+      "zero_byte_mutation_verified": true,
+      "checked_utc": "2026-12-29T08:21:08Z"
+    }
+  },
+  "cone": {
+    "package_dir": "abc_complete_cone/cone_theorems_abc",
+    "root_module": "Theorems.Abc",
+    "certified_declarations": [
+      "Theorems.abc",
+      "Theorems.abc_explicit",
+      "Theorems.abc_finite",
+      "Theorems.abc_int"
+    ],
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "source_file_count": 597,
+    "nonempty_loc": 111757,
+    "max_dag_depth": 37,
+    "tree_sha256": "3bbe9addee3458b24eba477465259ebf4f39d6471ffe3173fa829d31acb9dbda"
+  },
+  "build": {
+    "generated_utc": "2026-12-29T08:10:38Z",
+    "lean_num_threads": 10,
+    "cmd": "systemd-inhibit --what=idle:sleep:handle-lid-switch --why=ABC-Cone-Build lake build Theorems.Abc AuditCheck",
+    "rc": 0,
+    "status": "PASS",
+    "elapsed_s": 395.42,
+    "peak_rss_kb": 7737372,
+    "peak_rss_mib": 7556.03,
+    "stdout_tail": "\u2714 [19432/19446] Built New.WittVanishing.Gluing.Pullback (3.2s)\n\u2714 [19434/19446] Built New.WittVanishing.Main (2.6s)\n\u2714 [19436/19446] Built New.Vojta.Abc.WittVanishingOnLine (7.0s)\n\u2714 [19438/19446] Built New.Vojta.Abc.SlopeOne (2.9s)\n\u2714 [19440/19446] Built New.Vojta.Abc.Rational (2.1s)\n\u2714 [19442/19446] Built Theorems.Abc (2.3s)\n\u2139 [19444/19446] Built AuditCheck (1.7s)\ninfo: AuditCheck.lean:4:0: 'Theorems.abc' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:5:0: 'Theorems.abc_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:6:0: 'Theorems.abc_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:7:0: 'Theorems.abc_int' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (19446 jobs).",
+    "stderr_tail": "warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it"
+  },
+  "export": {
+    "path": "abc_complete_cone/exports/abc_complete.ndjson",
+    "bytes": 1147301473,
+    "lines": 21096505,
+    "declarations_exported": 106672,
+    "sha256": "2bcf4e45a2914e575a9c340d662cb5baa8e56733843a38ecd4c6ce378434d27d",
+    "elapsed_s": 34.75
+  },
+  "multi_checker": {
+    "checkers_passed": "6/6",
+    "all_passed": true,
+    "axioms_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standard_axioms_only": true,
+    "checkers": {
+      "lean4": {
+        "checker_family": "lean4-cpp",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "status": "PASS",
+        "elapsed_s": 2.02,
+        "peak_rss_mib": 7095.51,
+        "axioms_by_declaration": {
+          "Theorems.abc": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.abc_explicit": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.abc_finite": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.abc_int": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "observed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "standard_axioms_only": true
+      },
+      "leanchecker_default": {
+        "checker_family": "lean4-cpp-export",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker --from-export abc_complete_cone/exports/abc_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 170.19,
+        "peak_rss_kb": 1790008,
+        "peak_rss_mib": 1748.05,
+        "stdout_tail": "Lean default kernel accepts the solution",
+        "stderr_tail": ""
+      },
+      "leanchecker_paranoid": {
+        "checker_family": "lean4-cpp-paranoid",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+        "binary_sha256": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid --from-export abc_complete_cone/exports/abc_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 201.91,
+        "peak_rss_kb": 2049236,
+        "peak_rss_mib": 2001.21,
+        "stdout_tail": "Lean default kernel accepts the solution",
+        "stderr_tail": ""
+      },
+      "nanoda_rust": {
+        "checker_family": "rust-nanoda",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+        "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin abc_complete_cone/exports/nanoda_abc_complete.json",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 103.07,
+        "peak_rss_kb": 1228508,
+        "peak_rss_mib": 1199.71,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "con_leche_verified": {
+        "checker_family": "formally-verified-con-leche",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+        "binary_sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche --verified --jobs=8 abc_complete_cone/exports/abc_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 35.33,
+        "peak_rss_kb": 1858584,
+        "peak_rss_mib": 1815.02,
+        "stdout_tail": "con-leche: accepted 106668 declarations (--verified)",
+        "stderr_tail": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+      },
+      "con_ron_verified": {
+        "checker_family": "formally-verified-con-ron",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+        "binary_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron --verified --jobs=8 abc_complete_cone/exports/abc_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 60.85,
+        "peak_rss_kb": 3200256,
+        "peak_rss_mib": 3125.25,
+        "stdout_tail": "con-ron: accepted 106668 declarations (--verified)",
+        "stderr_tail": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+      }
+    }
+  },
+  "pbom_v1_1_0": {
+    "pbom_path": "abc_complete_cone/cone_theorems_abc/pbom.json",
+    "pbom_sha256": "9c8be0b3965f8f6f419f55020b70bffe00f1186056c45dce48ce8602893c1766",
+    "spec_version": "1.1.0",
+    "in_toto_predicate_type": "https://mathadoor-labs.github.io/schemas/pbom/v1.1",
+    "tree_sha256": "3bbe9addee3458b24eba477465259ebf4f39d6471ffe3173fa829d31acb9dbda",
+    "anticheat_bypass_hits": "0/12",
+    "anticheat_clean": true,
+    "vacuity_status": "CLEAN",
+    "elapsed_s": 0.6,
+    "throughput_loc_per_s": 186261.7,
+    "peak_rss_mib": 19.73
+  },
+  "public_release_path_sanitization": {
+    "sanitized": true,
+    "note": "Host-specific absolute directory prefixes replaced with portable relative/$HOME paths; all hashes, counts, timings, and RSS values preserved verbatim."
+  }
+}

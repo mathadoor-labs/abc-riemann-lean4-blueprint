@@ -1,0 +1,1300 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\PassOptionsToPackage{hyphens,obeyspaces,spaces}{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black,%
+  pdfauthor={Kasim Emre Aksoy},%
+  pdftitle={An Eight-Pillar Line-Anchored Architectural Exposition of the Machine-Checked abc Conjecture Proof and Its Unified Riemann Hypothesis Bridge in Lean 4}]{hyperref}
+\usepackage{orcidlink}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-\do\:}
+
+\newcommand{\code}[1]{\ifmmode\text{\upshape\mdseries\small\texttt{\nolinkurl{#1}}}\else{\upshape\mdseries\small\texttt{\nolinkurl{#1}}}\fi}
+\newcommand{\cmd}[1]{\ifmmode\text{\upshape\mdseries\small\texttt{#1}}\else{\upshape\mdseries\small\texttt{#1}}\fi}
+\newcommand{\cadd}{\mathbin{\dot{+}}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Fcal}{\mathcal{F}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Vcal}{\mathcal{V}}
+\newcommand{\pfrak}{\mathfrak{p}}
+\newcommand{\qfrak}{\mathfrak{q}}
+\newcommand{\hfrak}{\mathfrak{h}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Fpbar}{\overline{\mathbb{F}}_p}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\boxdeg}{\operatorname{boxDeg}}
+\newcommand{\adelicdeg}{\operatorname{adelicDeg}}
+\newcommand{\house}{\operatorname{house}}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\emergencystretch=4.0em
+\sloppy
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{totalnumber}{4}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Eight-Pillar Architectural Exposition of \emph{abc} in Lean 4]{An Eight-Pillar Line-Anchored Architectural Exposition of the Machine-Checked \emph{abc} Conjecture Proof, ``The Definition,'' and Its Unified Riemann Hypothesis Bridge in Lean~4}
+
+\author[K. E. Aksoy]{Kas\i m Emre Aksoy\,\orcidlink{0009-0009-9200-5274}}
+\address{Independent Researcher, Istanbul, T\"urkiye}
+\email{kasimemreaksoy@proton.me}
+\urladdr{https://orcid.org/0009-0009-9200-5274}
+\subjclass[2020]{11D75, 11G35, 11M26, 68V15, 68V20}
+\keywords{abc conjecture, Lean 4, formal verification, adelic models, Witt vectors, Riemann hypothesis, Castelnuovo--Severi inequality, Proof Bill of Materials}
+\date{December 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+The December~2026 machine-checked Lean~4 proofs of the Masser--Oesterl\'e \emph{abc} conjecture, Vojta's conjecture, and the Riemann hypothesis were originally released as a $14.58$-million-line multi-project archive by Alp\"oge et~al.\ with Claude (verified across eight independent checkers at MIT by Sutherland) and subsequently rewritten into a compact \cmd{Apache-2.0} tree by Sernau with Claude (\code{lsernau/abc-lean}, commit~\code{6b1a33c1a329}, Lean~4.36.0, Mathlib~\code{fc4f59e5}, $2{,}511$ files, $483{,}393$ non-empty lines).
+Despite kernel acceptance, no self-contained, source-anchored mathematical roadmap has yet traced the complete proof of \code{Theorems.Abc} from planar tensor networks all the way to the explicit rational constant $K = \exp(2^{2^{12n+89}})$ while independently compiling and auditing both the \emph{abc} cone and its unified Riemann hypothesis sibling cone.
+
+This monograph supplies four scoped engineering and expository contributions while attributing every mathematical theorem strictly to its original discoverers and formalizers.
+First, we isolate the exact minimal transitive import cones of both \code{Theorems.Abc} ($597$ source files, $-76.22\%$ of \code{lsernau/abc-lean}, $111{,}757$ canonical non-empty lines, $106{,}262$ non-comment lines, $0.73\%$ of the MIT archive, PBOM BFS eccentricity~$37$, DAG longest path $75$ edges) and \code{Theorems.Riemann} ($542$ source files, $-78.41\%$, $101{,}270$ non-empty lines, $96{,}219$ non-comment lines, BFS eccentricity~$28$, longest path $70$ edges), which share an exact $490$-file core ($90.41\%$ of \code{Theorems.Riemann}).
+Second, we build both standalone cones locally from scratch and replay both exported declaration streams across six independent verification runs spanning three kernel families (\cmd{lean4}, \cmd{leanchecker}, \cmd{leanchecker-paranoid}, Rust \cmd{nanoda\_bin}, and formally verified \cmd{con-leche}/\cmd{con-ron}; $12/12$ passes total), confirming zero \cmd{sorry}, strictly standard axioms \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}, $0/12$ anti-cheat hits, sealed PBOM~v1.1.0 manifests for both packages, zero custom \code{src/Definitions} types in \code{Theorems.abc}, \code{abc\_explicit}, \code{abc\_finite}, and \code{abc\_int}, and exact definitional identity with Mathlib's \code{\_root\_.RiemannHypothesis}.
+Third, we present a complete, line-anchored eight-pillar mathematical exposition tracking every integer constant from \code{FormBounds} ($D = 512(l+3)$, $j = 2900$) through $r(h-\mathrm{rad}) < 3000h$ to $K = \exp(2^{2^{12n+89}})$.
+Fourth, we trace the $52$-file Step~7 bifurcation (\code{New.Zeta.CastelnuovoSeveri}) by which the exact same six foundational pillars yield the December~2026 proof of the Riemann, Generalized, and Extended Riemann hypotheses.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Scope, and Three-Layer Attribution}
+\label{sec:intro}
+
+Over a function field $k(t)$ of characteristic zero, the Mason--Stothers theorem~\cite{stothers1981,mason1984} follows in half a page from two tools: the formal derivative $d/dt$ and the product formula for valuations.
+Given coprime polynomials $a + b = c$ not all constant, the Wronskian identity $a b' - a' b = a c' - a' c$ bounds the degree of $a$, $b$, and $c$ by the number of distinct roots of $abc$ minus one.
+Over $\QQ$, the integer analogue conjectured independently by Masser~\cite{masser1985} and Oesterl\'e~\cite{oesterle1988} resisted every classical attempt because $\ZZ$ possesses no nontrivial derivation compatible with addition.
+An earlier proposed proof via Inter-universal Teichm\"uller Theory was circulated by Mochizuki in~2012 and subsequently published in~2021~\cite{mochizuki2021iut}; following the critique of Scholze and Stix~\cite{scholze2018whyabc}, that program has not attained consensus acceptance in the arithmetic-geometry community.
+The December~2026 Lean~4 proof analyzed here follows a completely independent architecture built on planar tensor networks, continuous-dimension rank modules, and Witt-vector jet elimination.
+
+In December~2026, two public \cmd{Apache-2.0} Lean~4~\cite{demoura2021lean4} repositories presented machine-checked proofs of the \emph{abc} conjecture, Vojta's conjecture, Mordell--Faltings, Zilber--Pink, Skolem decidability, and the Riemann hypothesis from a single non-constructive arithmetic-geometric foundation.
+The original MIT release~\cite{sutherland2026} spans $15$ projects, $100{,}327$ modules, and $14{,}579{,}190$ lines under Lean~4.34.1.
+Sernau's rewrite \code{lsernau/abc-lean}~\cite{sernau2026abc} condenses $41$ headline theorems into $2{,}511$ source files ($483{,}393$ non-empty lines) under Lean~4.36.0.
+Yet even that compact tree remains daunting for a working number theorist who wishes to follow the exact logical spine from the first axiom to the classical \emph{abc} inequality, verify every constant in $K = \exp(2^{2^{12n+89}})$, audit statement faithfulness, and understand how the same engine produces a second, distinct proof of the Riemann hypothesis.
+
+\subsection{Strict Three-Layer Attribution}
+\label{subsec:attribution}
+
+Because large AI-assisted formalizations risk blurring intellectual credit, we enforce a strict three-layer attribution boundary throughout this manuscript:
+
+\begin{enumerate}
+  \item \textbf{Layer~1: Classical Mathematicians and Foundational Theorems.}
+  The conceptual ingredients assembled by the formal proof draw on classical landmarks: Cantor's diagonal method~\cite{cantor1891}; Liouville's Diophantine inequality~\cite{liouville1851}; Riemann's zeta paper~\cite{riemann1859}, Landau's Dirichlet-series lemma~\cite{landau1905}, and Hecke's continuation of Dedekind zeta functions~\cite{hecke1917}; Hahn's linear extension theorem~\cite{hahn1927} and Kakutani's fixed-point theorem~\cite{kakutani1938}; Witt vectors~\cite{witt1937}; Weil's Castelnuovo--Severi inequality on curves~\cite{weil1948} and Bombieri's elementary prime-counting reformulation~\cite{bombieri1974}; Schmidt's heights of algebraic subspaces~\cite{schmidt1967}; Arakelov intersection theory~\cite{arakelov1974} and Bost's slope method~\cite{bost1996,bost2001}; Harder--Narasimhan filtrations~\cite{hardernarasimhan1975}; the Mason--Stothers theorem~\cite{stothers1981,mason1984}; the Masser--Oesterl\'e \emph{abc} conjecture~\cite{masser1985,oesterle1988}; Vojta's Diophantine framework~\cite{vojta1987}; and Strassen's asymptotic spectrum of tensors~\cite{strassen1988,wigderson2026}.
+  Because \code{lsernau/abc-lean/ATTRIBUTION.md} explicitly warns that inline citations in Lean comments were supplied by Claude and left unchecked by humans, we verified every single bibliographic entry in this paper directly against primary metadata registries (Crossref, DataCite, arXiv, and official publisher records).
+
+  \item \textbf{Layer~2: Proof Discovery, Formalization, Rewrite, and MIT Audit.}
+  The mathematical proof strategy, the chain of steps, and the original Lean~4 formalization are the work of \textbf{Alp\"oge et~al.\ with Claude}~\cite{sutherland2026}.
+  The compact Lean~4.36.0 rewrite and architectural organization into \code{src/New/}, \code{src/Lib/}, \code{src/Definitions/}, and \code{src/Theorems/} are the work of \textbf{Luke Sernau with Claude} (\code{lsernau/abc-lean}, commit \cmd{6b1a33c1a329\allowbreak 33e35fb9584b\allowbreak 09ac00f74f4e\allowbreak ea16}, \cmd{Apache-2.0})~\cite{sernau2026abc}.
+  The MIT air-gapped eight-checker verification portal, readable archive edition, and \emph{Further Theorems} bridge audit are the work of \textbf{Andrew~V.~Sutherland}~\cite{sutherland2026,sutherland2026bridges}.
+  We claim zero priority for any mathematical theorem or formal Lean proof in the upstream trees.
+
+  \item \textbf{Layer~3: Scoped Contribution of This Work.}
+  Our contribution is strictly architectural, expository, and audit-oriented:
+  (i)~deterministic extraction of the minimal transitive import cones of both \code{Theorems.Abc} ($597$ files; $111{,}757$ canonical non-empty lines; $106{,}262$ non-comment lines, $0.73\%$ of the $14.58$-million-line MIT archive) and \code{Theorems.Riemann} ($542$ files; $101{,}270$ canonical non-empty lines; $96{,}219$ non-comment lines, $0.66\%$ of the MIT archive);
+  (ii)~independent local compilation of both standalone cones, six-checker kernel replay across three independent checker families ($6/6$ PASS for \code{Theorems.Abc} and $6/6$ PASS for \code{Theorems.Riemann}), PBOM~v1.1.0 cryptographic sealing~\cite{aksoy2026pbom} for both packages, and statement-provenance auditing confirming pure-Mathlib formulation for all four \code{Theorems.Abc} declarations and exact definitional identity with Mathlib's \code{\_root\_.RiemannHypothesis};
+  (iii)~a self-contained, line-anchored eight-pillar architectural exposition tracing every constant through $K = \exp(2^{2^{12n+89}})$, together with a live-verified bibliography; and
+  (iv)~an exact structural bridge documenting the $490$-file shared core connecting \code{Theorems.Abc} to the locally certified \code{Theorems.Riemann} proof via Step~7 (\code{New.Zeta.CastelnuovoSeveri}).
+\end{enumerate}
+
+\subsection{Dual Line-Count Convention, Disclosure, and Artifact Availability}
+\label{subsec:disclosure}
+
+Two line-counting conventions circulate in formal-verification audits, and mixing them creates avoidable arithmetic discrepancies.
+Throughout this manuscript we report both metrics explicitly whenever comparing corpus sizes:
+\begin{itemize}
+  \item \emph{Canonical non-empty LOC} (the PBOM~v1.1.0 convention~\cite{aksoy2026pbom}, counting every line with \code{ln.strip() != ""}): $483{,}393$ lines across the $2{,}511$ files of \code{lsernau/abc-lean/src/}; $111{,}757$ lines across the $597$-file \code{Theorems.Abc} cone ($23.12\%$ of \code{abc-lean}; $0.77\%$ of MIT's $14{,}579{,}190$ physical lines); and $101{,}270$ lines across the $542$-file \code{Theorems.Riemann} cone ($20.95\%$ of \code{abc-lean}; $0.69\%$ of $14{,}579{,}190$ lines).
+  \item \emph{Non-comment non-empty LOC} (excluding single-line \code{--} comments while keeping docstrings and code): $454{,}895$ lines across \code{abc-lean/src/}; $106{,}262$ lines across the \code{Theorems.Abc} cone ($23.36\%$ of \code{abc-lean}; $0.73\%$ of $14{,}579{,}190$ lines); and $96{,}219$ lines across the \code{Theorems.Riemann} cone ($21.15\%$ of \code{abc-lean}; $0.66\%$ of $14{,}579{,}190$ lines). Total physical lines including blanks equal $130{,}663$ ($0.90\%$) for \code{Theorems.Abc} and $118{,}406$ ($0.81\%$) for \code{Theorems.Riemann}.
+\end{itemize}
+
+\textbf{Tooling Disclosure and Licensing.}
+Deterministic Python DAG extraction scripts, comment- and string-aware static scanners, exact rational arithmetic check scripts (\code{verify\_abc\_paper\_numbers.py}), and Google Gemini (December~2026) under direct human supervision assisted in preparing the dual-cone audit and this exposition.
+Every Lean anchor, theorem statement, constant derivation, checker runtime, and bibliographic citation was independently verified against the pinned Lean~4.36.0 files and live bibliographic APIs.
+Upstream Lean files from \code{lsernau/abc-lean} (Copyright~2026 Anthropic,~PBC; Mathlib4 adaptations credited in \code{ATTRIBUTION.md}) carry the \cmd{Apache-2.0} license, preserved verbatim in both extracted packages.
+This exposition is released under \cmd{CC-BY-4.0} and all original extraction and verification scripts under \cmd{Apache-2.0}.
+The public audit repository containing this manuscript, both sealed PBOM~v1.1.0 manifests, the dual six-checker verification certificates, the $74$-anchor ledger, exact-arithmetic verification scripts, and continuous-integration checks is published at \url{https://github.com/mathadoor-labs/abc-riemann-lean4-blueprint} and archived with the companion release bundle on Zenodo.
+The author assumes sole responsibility for this presentation.
+
+\section{Global Dependency Architecture and Foundations}
+\label{sec:architecture}
+
+Before traversing the eight pillars one by one, it helps to grasp the bird's-eye geometry of the argument.
+Why does a proof of an elementary Diophantine inequality for $a + b = c$ start with planar tensor networks and Cantor diagonalization?
+The logical chain replaces the missing derivation on $\ZZ$ with a two-stage surrogate: first an infinite-dimensional non-constructive Hermitian-like bundle with a continuous real dimension (\code{AdelicModel}, ``The Definition''), and second an arithmetic jet calculus built from mod-$p$ Witt coordinates whose heights are controlled inside that bundle.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!75, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=6.5cm, fill=blue!5},
+  core/.style={draw=blue!70!black, thick, rounded corners=2pt, align=center, font=\scriptsize\bfseries, inner sep=4.5pt, text width=9.6cm, fill=blue!12},
+  abc/.style={draw=teal!75!black, thick, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=6.5cm, fill=teal!8},
+  rh/.style={draw=orange!75!black, thick, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, text width=6.5cm, fill=orange!9},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick, draw=black!75}
+]
+  % Shared spine (explicit non-overlapping coordinates; 1.3cm horizontal gap)
+  \node[box] (fnd) at (-4.0, 0.0) {\textbf{Foundations} (33 \code{New} files)\\\code{Premodule}, \code{RankModule}, HN on $\PP^1$};
+  \node[box] (p1)  at ( 4.0, 0.0) {\textbf{Pillar 1: Seed} (33 \code{New} files)\\Planar nets + Cantor diag.\ (\code{hasNonTreeFunctional})};
+  \node[box] (p3)  at (-4.0,-1.65) {\textbf{Pillar 3: Gaussian} (Step 3)\\$J$, $\Delta_\pfrak$, Hadamard loss bound};
+  \node[box] (p2)  at ( 4.0,-1.65) {\textbf{Pillar 2: Geodesic} (Step 2)\\Curved norm $\nu(x,1)=1+x^2+o(x^2)$ + Liouville};
+  \node[core] (p4) at ( 0.0,-3.35) {Pillar 4: ``The Definition'' --- \code{AdelicModel} (Step 4)\\Rees lattices, invariant $\eta$, $\boxdeg$, slope inequality (265 cum.\ files)};
+  \node[box] (p5)  at (-4.0,-5.05) {\textbf{Pillar 5: Mod-$p$ Digits} (Step 5)\\\code{IsSelfAbsorbing}, \code{SpectralMeasure} on $(1/\hfrak,p/\hfrak]$};
+  \node[box] (p6a) at ( 4.0,-5.05) {\textbf{Pillar 6a: Full-Norm Lift} (Step 6a)\\\code{FiltrationCone}, $\zeta_a V$, $H_\Lambda$ (486 cum.\ files)};
+
+  % Bifurcation branches
+  \node[abc] (p6b)    at (-4.0,-7.05) {\textbf{Pillar 6b: Fraction Height}\\Mixed-radix $\Psi$, two-centre cancel.\ (511 cum.)};
+  \node[abc] (p7)     at (-4.0,-8.65) {\textbf{Pillar 7: Witt Vanishing} (Step 8)\\Gluing, Rounds, Jet Duality, Liouville (580 cum.)};
+  \node[abc] (p8)     at (-4.0,-10.25) {\textbf{Pillar 8: \code{Theorems.Abc}} (\textbf{597 files})\\$D=512(l+3)$, $j=2900 \Rightarrow K=\exp(2^{2^{12n+89}})$};
+
+  \node[rh] (s7)     at ( 4.0,-7.05) {\textbf{Step 7 Bridge: \code{CastelnuovoSeveri}}\\Weil $D\cdot D \le 2 d_1 d_2$ for primes (533 cum.)};
+  \node[rh] (rhmain) at ( 4.0,-8.65) {\textbf{Dedekind RH} (+7 files, 540 cum.)\\Bombieri one-sided bound + Landau + Mertens};
+  \node[rh] (rhfin)  at ( 4.0,-10.25) {\textbf{\code{Theorems.Riemann}} (\textbf{542 files})\\Cyclotomic bridge (+2 files) $\Rightarrow$ Mathlib RH};
+
+  % Shared core box
+  \begin{pgfonlayer}{background}
+    \node[draw=blue!45!black, dashed, rounded corners=4pt, inner sep=6pt, fill=blue!2,
+          fit=(fnd)(p1)(p2)(p3)(p4)(p5)(p6a),
+          label={[font=\scriptsize\bfseries, text=blue!55!black]above:Shared Arithmetic-Geometric Core: 490 files (88,881 non-empty LOC; 82.08\% of Abc, 90.41\% of Riemann)}] {};
+  \end{pgfonlayer}
+
+  \draw[arr] (p1) -- (p2);
+  \draw[arr] (p2) -- (p3);
+  \draw[arr] (fnd) -- (p3);
+  \draw[arr] (p3.south) -- (p4.165);
+  \draw[arr] (p4.200) -- (p5.north);
+  \draw[arr] (p4.340) -- (p6a.north);
+  \draw[arr] (p5) -- (p6a);
+  \draw[arr] (p6a.south west) -- (p6b.north east);
+  \draw[arr] (p6b) -- (p7);
+  \draw[arr] (p7) -- (p8);
+  \draw[arr] (p6a) -- (s7);
+  \draw[arr] (s7) -- (rhmain);
+  \draw[arr] (rhmain) -- (rhfin);
+\end{tikzpicture}
+\caption{Global dependency architecture of \code{Theorems.Abc} ($597$ files) and its unified bifurcation to \code{Theorems.Riemann} ($542$ files) inside \code{lsernau/abc-lean} (commit \code{6b1a33c1a329}). Exactly $490$ files are shared across the first six pillars.}
+\label{fig:dag}
+\end{figure}
+
+Figure~\ref{fig:dag} and Table~\ref{tab:pillars} summarize the exact transitive closure of each milestone in \code{lsernau/abc-lean}.
+Notice how cleanly the codebase separates reusable algebraic infrastructure from the novel argument: inside the $597$-file \code{Theorems.Abc} cone, $308$ files live in \code{src/Lib/} (general algebra, convexity, CAT(0) cones, number fields, Witt vectors, and polynomials lacking from Mathlib), $278$ files live in \code{src/New/} (the core proof), $10$ files live in \code{src/Definitions/} (used strictly internally by the number-field helpers), and $1$ file is \code{src/Theorems/Abc.lean}.
+
+\begin{table}[t]
+\centering
+\caption{Cumulative minimal-cone metrics across the eight \code{Theorems.Abc} pillars and the Step~7 \code{Theorems.Riemann} bridge in \code{lsernau/abc-lean} (commit \code{6b1a33c1a329}, total repository: $2{,}511$ files, $483{,}393$ canonical non-empty LOC). Here ``BFS Depth'' denotes the PBOM~v1.1.0~\cite{aksoy2026pbom} breadth-first shortest-path eccentricity from each root; the true DAG longest-path length is $75$ edges ($76$ modules) for \code{Theorems.Abc} and $70$ edges ($71$ modules) for \code{Theorems.Riemann}.}
+\label{tab:pillars}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.5cm}Yrrr@{}}
+\toprule
+Pillar / Milestone & Root Lean Module & Cum.\ Files & Non-Empty LOC & BFS Depth \\
+\midrule
+Foundations (Basics) & \code{New.Foundations.Sections.HarderNarasimhan} & 73 & 13,133 & 15 \\
+Pillar~1: Seed & \code{New.Seed.Main} & 78 & 15,172 & 15 \\
+Pillar~2: Geodesic & \code{New.Model.Geodesic.Main} & 123 & 20,953 & 9 \\
+Pillar~3: Gaussian & \code{New.Model.Gaussian.Main} & 250 & 43,248 & 15 \\
+Pillar~4: Adelic Model & \code{New.Model.Adelic.Main} & 265 & 45,661 & 18 \\
+Pillar~5: Mod-$p$ Digits & \code{New.ModP.SpectralMeasure.Main} & 128 & 24,670 & 18 \\
+Pillar~6a: Full-Norm Lift & \code{New.Lift.FullNorm.Main} & 486 & 88,044 & 28 \\
+Pillar~6b: Fraction Height & \code{New.WittVanishing.FractionHeight.Main} & 511 & 93,713 & 32 \\
+Pillar~7: Witt Vanishing & \code{New.WittVanishing.Main} & 580 & 108,183 & 33 \\
+Pillar~8a: Slope-One & \code{New.Vojta.Abc.SlopeOne} & 595 & 111,624 & 35 \\
+Pillar~8b: Rational \emph{abc} & \code{Theorems.Abc} & \textbf{597} & \textbf{111,757} & \textbf{37} \\
+\midrule
+Step~7a: Prime CS & \code{New.Zeta.CastelnuovoSeveri} & 533 & 99,725 & 24 \\
+Step~7b: Dedekind RH & \code{New.Zeta.RiemannHypothesis.Main} & 540 & 101,072 & 26 \\
+Step~7c: Mathlib RH & \code{Theorems.Riemann} & \textbf{542} & \textbf{101,270} & \textbf{28} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Continuous-Dimension Linear Algebra (\texorpdfstring{\code{New.Foundations}}{New.Foundations})}
+\label{subsec:foundations}
+
+Pillars~3 through~8 all operate in a form of linear algebra whose subspaces carry real-valued dimensions rather than integer ranks, and whose integral points at a prime $\pfrak$ carry real-valued log covolumes.
+The folder \code{src/New/Foundations/} ($33$ files, $6{,}898$ non-empty LOC) builds this apparatus in four progressive layers starting from element-free category-like objects (\code{src/New/Foundations/RankModule/Premodule.lean:88--132}).
+
+\begin{definition}[Premodule, Valued Module, and Rank Module]
+\label{def:premodule}
+Let $R$ be a commutative ring (see \code{src/New/Foundations/RankModule/Premodule.lean:88--132}). A \emph{premodule} $C = \code{Premodule}\ R$ assigns to every finite type $I$ a type $\mathrm{Obj}(I)$ (representing submodules of $W^I$), to every pair $A \in \mathrm{Obj}(I)$ and $B \in \mathrm{Obj}(J)$ an $R$-submodule $\mathrm{hom}(A,B) \subseteq \mathrm{Mat}_{J \times I}(R)$ of admissible matrices (writing $A \le B$ when $1 \in \mathrm{hom}(A,B)$), two operations
+\[
+  \mathrm{mapSup}(A,t,B) \quad (\text{representing } tA + B)
+  \qquad\text{and}\qquad
+  \mathrm{infComap}(A,t,B) \quad (\text{representing } A \cap t^{-1}B)
+\]
+characterized by their standard universal properties (\code{src/New/Foundations/RankModule/Premodule.lean:110--115}), and a real-valued function $\mathrm{val} : \mathrm{Obj}(I) \to \RR$ that is monotone with respect to $\le$ and obeys the \emph{modular law} (\code{src/New/Foundations/RankModule/Premodule.lean:119--120}):
+\[
+  \mathrm{val}(tA + B) + \mathrm{val}(A \cap t^{-1}B) = \mathrm{val}(A) + \mathrm{val}(B).
+\]
+A \emph{valued module} (\code{src/New/Foundations/RankModule/Premodule.lean:128--132}) additionally requires strict monotonicity: if $A \le B$ and $\mathrm{val}(B) \le \mathrm{val}(A)$, then $A = B$.
+A \emph{rank module} (\code{src/New/Foundations/RankModule/Defs.lean}) is a complete valued module over a field $K$ containing $0$ and $W^I$ with normalized value $\dim(W) = 1$, imitating subspaces of $(K^N)^I$ with dimensions divided by $N$.
+\end{definition}
+
+Why omit elements at the bottom layer?
+In Pillar~3, subspaces first arise syntactically as positive primitive formulas (\code{PPFormula}) paired with real numbers coming from limits of matrix ranks.
+Elements appear only after quotienting by the metric $d(A,A') = 2\,\mathrm{val}(A + A') - \mathrm{val}(A) - \mathrm{val}(A') = \mathrm{val}(A+A') - \mathrm{val}(A \cap A')$ (\code{src/New/Foundations/RankModule/Premodule.lean:222--243}).
+The foundational contraction lemma (\code{Premodule.dist\_mapSup\_add\_dist\_infComap\_le}, \code{src/New/Foundations/RankModule/Premodule.lean:247--255}) proves directly from the modular law that
+\[
+  d(tA+B,\, tA'+B') + d(A \cap t^{-1}B,\, A' \cap t^{-1}B') \le d(A,A') + d(B,B'),
+\]
+making both operations uniformly continuous and ensuring that they descend cleanly to metric completions.
+
+Built atop \code{RankModule}, three companion folders supply the remaining foundational tools:
+\code{Place} axiomatizes $\Ocal$-lattices at a discrete valuation ring with log volume $\mathrm{val}(\pi^a \Ocal) = -a$, constructs subspaces as compatible chains modulo $\pi^n$, and proves the local term of the slope inequality;
+\code{Filtration} treats decreasing left-continuous $\RR$-indexed flags $y = (y_a)_{a \in \RR}$ of finite second moment as non-commutative random variables in a CAT(0) metric cone with jump-addition $\cadd$, inner product $\langle y, x \rangle$, and Busemann local pairing $b(y,x)$;
+and \code{Sections} generalizes the Harder--Narasimhan filtration~\cite{hardernarasimhan1975} to parabolic flags placed at finite sets of marked points on $\PP^1$.
+
+\section{Pillar~1: Seed, Planar Tensor Networks, and Cantor Diagonalization}
+\label{sec:pillar1}
+
+Step~1 of the proof (\code{src/New/Seed/Main.lean}, $78$ cumulative files, $15{,}172$ non-empty LOC) establishes a purely combinatorial-algebraic existence statement over the ring of integers $\Ocal_K$ of any number field $K$: there exists a multiplicative, asymptotically monotone tensor functional on four points whose induced wire metric violates the four-point condition of tree metrics.
+At first sight this statement looks remote from Diophantine geometry.
+Its role is exact: any tree metric is flat along cuts, whereas a non-tree four-point metric harbors genuine curvature that Step~2 magnifies into a curved norm on $\RR^2$ whose quadratic Taylor term supplies the Gaussian exponent of Step~3.
+
+\subsection{Tensors with Legs, Asymptotic Restriction, and Functionals}
+\label{subsec:p1-tensors}
+
+Fix a number field $K$ and endow $\Ocal_K$ with the trivial non-archimedean absolute value and the \emph{house} seminorm $\|z\| = \max_{\sigma : K \hookrightarrow \CC} |\sigma(z)|$.
+A \emph{placed tensor} with legs at a point set $P$ consists of a finite sample set $\Omega$, weights $\mu : \Omega \to \Ocal_K$, and a partition $\kappa_p$ of $\Omega$ for each leg $p \in P$; its tensor entry at a choice of parts is the sum of $\mu(\omega)$ over their intersection.
+Passing to isomorphism classes gives a commutative monoid \code{TensorClass} $(\Ocal_K, P)$ in which addition $a + b$ represents the Kronecker product and $0$ represents the scalar~$1$.
+
+In the spirit of Strassen's asymptotic spectrum~\cite{strassen1988,wigderson2026}, the proof introduces an arithmetic asymptotic restriction relation $(a, x) \preccurlyeq B$ between a pair $(a, x)$ (representing the inequality $F(a) \le e^x$) and a set $B$ of such pairs (\code{src/New/Seed/Tensor/AsymptoticRestriction.lean}).
+Informally, $(a, x) \preccurlyeq B$ holds if every $0$--$1$ matrix image $S$ of the $k$-th Kronecker power $a^k$ admits $e^{o(k)}$ images $R$ of $k$-fold products from $B$ whose log bounds sum to at most $k x + o(k)$, such that every integral linear form of house $e^{O(k)}$ vanishing on those $R$ also vanishes on $S$.
+
+\begin{definition}[Tensor Functional and Wire Metric]
+\label{def:functional}
+Following \code{src/New/Seed/Tensor/Functional.lean:113--250}, a \emph{functional} $F : \code{Tensor.Functional}\ \Ocal_K\ P$ (\code{src/New/Seed/Tensor/Functional.lean:113}) is a homomorphism of additive-to-multiplicative monoids $F : \mathrm{TensorClass}(\Ocal_K, P) \to \RR_{\ge 0}$ satisfying $F(0) = 1$, $F(a + b) = F(a)F(b)$, and asymptotic monotonicity (\code{src/New/Seed/Tensor/Functional.lean:55--57}): whenever $(a,x) \preccurlyeq B$ and $F(b) \le e^y$ for all $(b,y) \in B$, one has $F(a) \le e^x$.
+For any $p, q \in P$, evaluating $F$ on the $m \times m$ identity matrix with legs at $p$ and $q$ (a \emph{wire}) yields $m^{d_F(p,q)}$, defining a pseudometric $d_F(p,q) = F.\mathrm{dist}(p,q)$ on $P$ (\code{dist\_triangle}, \code{src/New/Seed/Tensor/Functional.lean:249}).
+\end{definition}
+
+Matrix rank across any bipartition (cut) of $P$ defines a functional whose wire distance equals $1$ across the cut and $0$ within each side; every positive combination of cut metrics is a tree metric.
+The crucial duality theorem (\code{Tensor.rel\_of\_forall\_lt}, \code{src/New/Seed/Tensor/Duality.lean:244}) shows that if a monoid $U$ of bounds implies some finite bound for every tensor class, and if $F(a) < e^x$ for every functional $F$ obeying $U$, then $(a,x) \preccurlyeq U$.
+This duality converts the nonexistence of non-tree functionals into a uniform algebraic compression statement.
+
+\subsection{From Tree-Metric Collapse to Vertex Reduction and Cantor's Contradiction}
+\label{subsec:p1-diag}
+
+\begin{theorem}[Existence of a Non-Tree Functional]
+\label{thm:seed}
+For every number field $K$, the theorem \code{hasNonTreeFunctional} (\code{src/New/Seed/Main.lean:116}) proves the predicate \code{HasNonTreeFunctional K} (\code{src/New/Seed/Tensor/Functional.lean:355}): there exists $F : \code{Tensor.Functional}\ (\Ocal_K)\ (\mathrm{Fin}\ 4)$ whose wire pseudometric $d = F.\mathrm{dist}$ violates the four-point condition of trees,
+\[
+  \max\bigl(d(0,1) + d(2,3),\; d(0,3) + d(1,2)\bigr) < d(0,2) + d(1,3).
+\]
+\end{theorem}
+
+\begin{proof}[Source-Anchored Outline]
+Assume for contradiction that every functional on four points satisfies the four-point condition, so its wire metric embeds in a tree.
+Label the four corners of a square $0,1,2,3$ cyclically.
+\emph{Step~1 (Uncrossing via duality).}
+Because no functional satisfies $d(0,2) + d(1,3) > \max(d(0,1)+d(2,3), d(0,3)+d(1,2))$, duality (\code{rel\_of\_forall\_lt}, \code{src/New/Seed/Tensor/Duality.lean:244}) shows that $n$ diagonal wires lie below products of $k_0$ wires on one pair of opposite sides and $k_1$ on the other with $k_0 + k_1 \le n + r$ for arbitrarily small $r/n$.
+Applying lattice transference to small linear forms produces a congruence modulo $2^b$ between weighted counts of planar vertex models (\code{DiscModel}, whose partition functions take values in $\RR/\ZZ$ via powers of $-1/2$), eliminating crossings without blowing up vertex degree.
+
+\emph{Step~2 (Iterated vertex reduction).}
+Decomposing any planar graph into bounded patches with small boundary cuts and redrawing each patch yields \code{reducesVertices\_of\_not\_hasNonTreeFunctional} (\code{src/New/Seed/Main.lean:95--109}): for every factor $g \ge 2$, for all sufficiently large bit-size $t$ and every $l \in \NN$, any disc model $\mathcal{D}_0$ of size $t$ with site budget $g^l V$ (and fewer than $V/4$ open legs) is approximated within $2^{-V}$ in $\RR/\ZZ$ by a disc model $\mathcal{D}$ of size $16^l t$ with only $V$ sites.
+
+\emph{Step~3 (Double-reduction Cantor diagonalization).}
+A planar Boolean circuit evaluates a disc model on a grid, so vertex reduction behaves like a complexity-theoretic time-compression oracle.
+Directly feeding a reduced model its own site table fails because a model of size $t$ can have up to $2^{t^4/4}$ sites, exceeding the $2^t$ legs of a smaller model.
+Instead, \code{not\_reducesVertices\_twice} (\code{src/New/Seed/Diagonalization/NoVertexReduction.lean:116--177}) arranges $2^k$ identical copies (nodes, with $k = t_2^4$) in a ring, each holding one tile row and exchanging words of bounded length, turning glued graphs into bounded-genus surfaces.
+Using a growth scale $\sigma$ with $\sigma(0) \ge t_2^4$ and $\sigma(1100) \le 2^{t_0}$, two evaluators close the diagonal loop:
+\[
+  \Phi \xrightarrow{\text{reduce}} \mathcal{Q}_1 \xrightarrow{+1/4} \Psi \xrightarrow{\text{reduce}} \mathcal{Q}_2.
+\]
+Here $\Phi$ reads a surface's entire tile table using \emph{long} words ($\sigma(52)\sigma(44)$ entries per node) and adds $1/4 \pmod 1$; its reduction $\mathcal{Q}_1$ has up to $\sigma(43)\cdot\text{long}$ sites per node.
+Because $\mathcal{Q}_1$ has small genus, it decomposes into patches with few boundary ports, so a second evaluator $\Psi$ with \emph{short} words ($\sigma(52)$ entries) evaluates $\mathcal{Q}_1 + 1/4$ and reduces to $\mathcal{Q}_2$ with at most $\sigma(43)\cdot\text{short}$ sites per node, small enough to fit back into $\Phi$'s long list.
+Evaluating at the table of $\mathcal{Q}_2$ yields values $x_1, x_2 \in \RR/\ZZ$ satisfying simultaneously
+\[
+  \|x_1 - (x_2 + 1/4)\| \le 1/8
+  \qquad\text{and}\qquad
+  \|x_2 - (x_1 + 1/4)\| \le 1/8,
+\]
+contradicting $\|-1/2\|_{\RR/\ZZ} = 1/2 > 1/4$ (\code{not\_near\_add\_quarter}, \code{src/New/Seed/Diagonalization/NoVertexReduction.lean:96--104}).
+Choosing $g = 2^{96\tau(1100)}$ yields \code{exists\_not\_reducesVertices} (\code{src/New/Seed/Diagonalization/NoVertexReduction.lean:186}), which contradicts Step~2 and finishes \code{hasNonTreeFunctional} (\code{src/New/Seed/Main.lean:116--119}).
+\end{proof}
+
+Notice what just happened conceptually: a pure diagonalization argument of Cantor~\cite{cantor1891} and complexity-hierarchy flavor forces a non-tree tensor functional over $\Ocal_K$ into existence without constructing it explicitly.
+Every subsequent pillar extracts geometric and arithmetic structure from this single non-constructive seed.
+
+\section{Pillar~2: Geodesic Functionals and the Tensor Liouville Inequality}
+\label{sec:pillar2}
+
+Step~2 (\code{src/New/Model/Geodesic/Main.lean}, $123$ cumulative files, $20{,}953$ non-empty LOC) takes the four-point non-tree functional from Pillar~1, magnifies it into a translation-invariant functional on the entire plane $\RR^2$ whose wire metric comes from a strictly curved norm, and proves that any minimal such functional obeys an adelic Liouville inequality.
+
+\subsection{Normed Planes, Sliding, Curvature, and Homogeneity}
+\label{subsec:p2-geodesic}
+
+\begin{definition}[Geodesic Functional, Homogeneity, and Curvature]
+\label{def:geodesic}
+Following \code{src/New/Model/Geodesic/Basic.lean:84--188}, a \emph{geodesic functional} $F : \code{Tensor.GeodesicFunctional}\ (\Ocal_K)$ (\code{src/New/Model/Geodesic/Basic.lean:84--88}) is a tensor functional on $\mathrm{Plane} = \RR^2$ equipped with a norm $\nu = F.\mathrm{norm}$ on $\RR^2$ such that $F.\mathrm{dist}(p,q) = \nu(q-p)$ for all $p,q \in \RR^2$.
+\begin{enumerate}
+  \item $F$ is \emph{homogeneous} (\code{IsHomogeneous}, \code{src/New/Model/Geodesic/Basic.lean:140--142}) if dilating all leg positions $y : V \to \RR^2$ by any scalar $t > 0$ raises every tensor value to the power $t$: $F.\mathrm{comap}(t y)(a) = (F.\mathrm{comap}(y)(a))^t$.
+  \item $F$ is \emph{curved} (\code{IsCurved}, \code{src/New/Model/Geodesic/Basic.lean:184--188}) if $\nu(0,1) = 1$ and, for every $x \in \RR$,
+  \[
+    \lim_{y \to \infty} y\bigl(\nu(x,y) - y\bigr) = x^2,
+  \]
+  equivalently $\nu(t, 1) = 1 + t^2 + o(t^2)$ as $t \to 0$.
+\end{enumerate}
+\end{definition}
+
+Because straight segments are geodesics for $\nu$, log-convexity of $F$ along geodesics (\code{comap\_le\_rpow\_mul\_rpow}, \code{src/New/Model/Geodesic/Basic.lean:111--116}) forces any parallel translation $s \mapsto F.\mathrm{comap}(y + s v)(a)$ to be convex and globally bounded, hence constant (\emph{sliding}, \code{HasSpeedAlong.comap\_add\_smul}, \code{src/New/Model/Geodesic/Basic.lean:62--75}).
+Thus every geodesic functional is automatically translation-invariant (\code{comap\_add\_const}, \code{src/New/Model/Geodesic/Basic.lean:120--123}).
+
+How does the four-point non-tree condition produce a curved normed plane?
+By compactness of functionals with bounded wire distances and geodesic extension, any two points join by a geodesic in an extended space.
+A metric violating the four-point condition contains a thin strip of non-degenerate geodesics; magnifying along a tangent direction yields a geodesic functional on $\RR^2$.
+At a generic boundary point of its unit ball, the norm admits a second-order expansion $\nu(x e + y u) = y + \kappa x^2 / y + o(1/y)$.
+A crucial uniform-convexity estimate (\code{curvature\_pos}, \code{src/New/Model/Geodesic/Basic.lean:151--176}) proves $\kappa > 0$, ruling out flat norms such as $\ell^\infty$ (whose $\kappa = 0$ would yield degenerate flat ranks instead of Gaussians).
+Rescaling the horizontal axis by $\sqrt{\kappa}$ normalizes $\kappa = 1$.
+Finally, Zorn's lemma (via compactness) selects a pointwise \emph{minimal} functional $F$ among all functionals having the exact wire metric $\nu$; minimality forces $F$ to be homogeneous (\code{src/New/Model/Geodesic/NormedPlane/Minimal.lean:67}).
+
+\subsection{The Tensor Liouville Inequality}
+\label{subsec:p2-liouville}
+
+Classically, Liouville's inequality~\cite{liouville1851} says that a nonzero algebraic integer with small conjugates cannot be divisible by too large a power of a prime.
+For matrices $T = A + p^k B$ over $\ZZ$ of rank $R$, with $\rk(A) = r$ and entry sum $\le e^h$, any nonzero $R \times R$ minor has size at most $e^{hR}$ and is divisible by $p^{k(R-r)}$, forcing $R \le r / (1 - h/(k\log p))$ whenever $h < k\log p$.
+For multi-leg tensors, minors no longer exist, yet minimal geodesic functionals satisfy an exact adelic analogue.
+
+\begin{theorem}[Curved Geodesic Functional Obeying Liouville]
+\label{thm:geodesic-liouville}
+Let $K$ be a number field (see \code{src/New/Model/Geodesic/Main.lean:91--136}).
+\begin{enumerate}
+  \item Call $F : \code{GeodesicFunctional}\ (\Ocal_K)$ \emph{Liouville-obeying} (\code{ObeysLiouville}, \code{src/New/Model/Geodesic/Main.lean:91--92}) if for every finite family $\Vcal$ of non-archimedean valued points $|\cdot|_i \le 1$ on $\Ocal_K$-algebras, nonnegative weights $w_i$ with $\sum_i w_i = 1$, and real coefficient $\lambda \ge 0$ satisfying the scalar product-formula lower bound
+  \[
+    0 \le \sum_i w_i \log |z|_i + \lambda \log\house(z) \qquad (z \in \Ocal_K \setminus \{0\}),
+  \]
+  every tensor class $T$ over $\Ocal_K$ of coefficient mass $\mathrm{mass}(T) \le e^h$ whose local asymptotic restrictions at each valued point $i$ follow from $F$'s bounds with log bound $u_i$ satisfies
+  \[
+    \log F(T) \le \sum_i w_i u_i + \lambda h.
+  \]
+  \item (\code{Functional.IsMinimal.obeysLiouville}, \code{src/New/Model/Geodesic/Main.lean:100--126}) Every minimal geodesic functional $F$ satisfies \code{ObeysLiouville}.
+  \item (\code{exists\_obeysLiouville}, \code{src/New/Model/Geodesic/Main.lean:133--136}) There exists $F : \code{GeodesicFunctional}\ (\Ocal_K)$ that is simultaneously curved (\code{IsCurved}), homogeneous (\code{IsHomogeneous}), and Liouville-obeying (\code{ObeysLiouville}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Source-Anchored Mechanism]
+In \code{src/New/Model/Geodesic/Main.lean:104--126}, fix $\Vcal$ and form the monoid \code{F.adelicLogBounds} $\Vcal$ of adelic pairs $(T, \sum w_i u_i + \lambda h)$.
+The folder \code{ValuedPoints} (\code{Segments} and \code{ExactMetric}) uses duality and weaving arguments to construct a second functional $H$ obeying all adelic log bounds while preserving the exact wire metric of $F$: $H.\mathrm{dist} = F.\mathrm{dist}$.
+Because the true global bound $\log F(T)$ is trivially implied at every valued point $i$, every tensor class $a$ of mass $e^h$ satisfies $H(a) \le F(a) e^{\lambda h}$ (\code{src/New/Model/Geodesic/Main.lean:109--115}).
+Now apply the tensor-power trick via dilation by any integer $n \ge 1$ (\code{src/New/Model/Geodesic/Main.lean:121--126}): dilation leaves the tensor mass $e^h$ unchanged, log-convexity gives $H(a)^n \le H.\mathrm{comap}(n\cdot\mathrm{id})(a)$, and homogeneity of $F$ gives $F.\mathrm{comap}(n\cdot\mathrm{id})(a) = F(a)^n$.
+Hence
+\[
+  H(a)^n \le F(a)^n e^{\lambda h} \qquad \text{for all } n \ge 1.
+\]
+Taking $n$-th roots and letting $n \to \infty$ gives $H(a) \le F(a)$ everywhere.
+Since $F$ is minimal with its wire metric, $H = F$, so $F$ obeys \code{adelicLogBounds} $\Vcal$.
+\end{proof}
+
+The elegance of lines~118--126 of \code{Geodesic/Main.lean} is worth pausing over: the entire arithmetic content of Liouville's inequality enters through the scalar inequality $0 \le \sum w_i \log|z|_i + \lambda\log\house(z)$ baked into \code{adelicLogBounds}, and the dilation-homogeneity trick strips away the multiplicative discrepancy $e^{\lambda h}$ cleanly to zero.
+
+\section{Pillar~3: Gaussian Models and Local Log Volumes}
+\label{sec:pillar3}
+
+Step~3 (\code{src/New/Model/Gaussian/Main.lean}, $250$ cumulative files, $43{,}248$ non-empty LOC) converts the curved geodesic functional $F$ of Pillar~2 into a continuous-dimension linear-algebraic object: a \code{GaussianModel} $W$ over $K$ accompanied by a global log volume $J$ and local convex log volumes $\Delta_\pfrak$ at all primes $\pfrak$ of $\Ocal_K$ linked by a Hadamard loss inequality.
+
+\subsection{Why True Independent Gaussians Fail Local-Permutation Equivariance}
+\label{subsec:p3-paradox}
+
+The sample space is an infinite product of finite alphabets of sizes $q_n$ indexed by \emph{sites} $n$.
+A finitely supported coefficient vector $\xi$ defines a chain of partitions indexed by $t \in \RR$ that remembers the symbols at sites with $t \le \xi_n$; moving such a chain by a \emph{local permutation} (a bijection of the sample space affecting only finitely many sites) defines a \code{PartitionProfile} $x$.
+The monoid \code{Symmetry} is generated by local permutations together with \emph{rotations} $x \mapsto a x \oplus b x$ ($a, b \ge 0$, $a^2 + b^2 = 1$), which split all sites into two independent copies so variances add.
+
+\begin{definition}[Gaussian Model]
+\label{def:gaussian-model}
+A \emph{Gaussian model} over a field $K$ (\code{src/New/Model/Gaussian/Model/Basic.lean:66--88}) consists of a rank module $M$ ($\dim W = 1$), a monoid action $\mathrm{action} : \code{Symmetry} \to^* M.\mathrm{Hom}\ M$ by isometric valued-module endomorphisms, and a map $x \mapsto \Fcal(x)$ sending each \code{PartitionProfile} $x$ to a filtration $\Fcal(x) \in M.\mathrm{Filtration}$ such that:
+\begin{enumerate}
+  \item \emph{Equivariance:} $\Fcal(g \cdot x) = g \cdot \Fcal(x)$ for all $g \in \code{Symmetry}$ (\code{src/New/Model/Gaussian/Model/Basic.lean:76--77});
+  \item \emph{Positive homogeneity:} $\Fcal(c \cdot x) = c \cdot \Fcal(x)$ for $c \in \RR_{\ge 0}$ (\code{src/New/Model/Gaussian/Model/Basic.lean:79});
+  \item \emph{Coefficient additivity:} $\Fcal(\xi + \zeta) = \Fcal(\xi) \cadd \Fcal(\zeta)$ (\code{src/New/Model/Gaussian/Model/Basic.lean:81--82});
+  \item \emph{Scale normalization:} $\|\Fcal(\mathrm{block}\ 1\ \{(2,0)\})\|^2 = \log 2$ (\code{src/New/Model/Gaussian/Model/Basic.lean:87}).
+\end{enumerate}
+The \emph{steps} of the model are the subspaces $\Fcal(x)_b \subseteq W$ ($b \in \RR$), playing the events $\{X \ge b\}$; subspaces formed from steps via finite sums, intersections, matrix images, and preimages are called \emph{definable} (\code{IsDefinableFrom}).
+\end{definition}
+
+As remarked directly in \code{src/New/Model/Gaussian/Model/Basic.lean:53--65}, genuine classical independent Gaussian random variables \emph{cannot} satisfy local-permutation equivariance.
+Consider two fair-bit sites $a, b$ and set $c = a \oplus b$.
+The local permutation $(a,b) \mapsto (a,c)$ fixes the profiles of $X_a$ and $X_a + X_b$ while sending $X_b$ to $X_c$.
+If $X_a, X_b, X_c$ were real random variables, equivariance would force $X_a + X_b = X_a + X_c$, hence $X_b = X_c$, and by symmetry $X_a = X_b$, collapsing all variables.
+In a rank module, however, filtration addition $\cadd$ is \emph{non-cancellative}: three distinct lines $A, B, C$ in a plane satisfy $1_A \cadd 1_B = 1_P = 1_A \cadd 1_C$ with $B \neq C$.
+That geometric non-cancellation is the exact reason a rank module can carry both Gaussian additivity and full local-permutation symmetry.
+
+\subsection{Thin-Triangle Layouts, Dilation Slopes, and Local Log Volumes}
+\label{subsec:p3-logvol}
+
+How does Pillar~3 build $W$, $J$, and $\Delta_\pfrak$ from the curved geodesic functional $F$ of Pillar~2?
+Given a matrix $v$ with columns labelled by pairs $(x_i, \beta_i)$ (a profile $x_i$ and real shift $\beta_i$), the proof lays out the partition chains of the row and column profiles along two sides of an arbitrarily thin triangle in $\RR^2$ (\code{Stage}, \code{stageSize}).
+Because the tensor depends only on the partitions of the finite sample set, local permutations merely relabel samples, giving permutation invariance for free.
+Log-convexity of $F$ along segments produces convexity in the shifts $\beta_i$.
+Crucially, the curvature $\nu(t, 1) = 1 + t^2 + o(t^2)$ of Pillar~2 yields path-length excesses proportional to $(s-t)^2/2$, which turn into the Laplace transform of a Gaussian on $1 \times 1$ matrices (\code{GaussianRank}).
+
+Taking an ultralimit over progressively thinner triangles and shorter edges yields a Sylvester rank function $N$ over $K$ together with local ranks $N_\pfrak \le N$ at each prime $\pfrak$ of $\Ocal_K$ (via the valued points of Pillar~2's Liouville inequality).
+For a matrix $v$ with $\rho$ rows labelled $0$ and column labels scaled by $t > 0$, the \emph{dilation slope} $(N(t) - \rho)/t$ imitates $\frac{d}{dt}|_{t=0} \sum \sigma_i^t = \sum \log \sigma_i$ for singular values.
+Averaging over a rotation-invariant generalized limit $\mu$ as $t \to 0$ yields the global Gaussian log volume $J$ and local convex log volumes $\Delta_\pfrak$ (\code{src/New/Model/Gaussian/ProductFormula/Defs.lean:137--154}):
+
+\begin{theorem}[Existence of Global and Local Log Volumes]
+\label{thm:gaussian-main}
+For every number field $K$, \code{LocalLogVolumeFamily.nonempty} (\code{src/New/Model/Gaussian/Main.lean:134--156}) produces a \code{LocalLogVolumeFamily K} consisting of a homogeneous Gaussian log volume $J$ on surjective labelled matrices over $K$ and, for each prime $\pfrak$ of $\Ocal_K$, a convex log volume $\Delta_\pfrak$ on matrices over the ring of all algebraic integers $\Ocal_{\overline{K}}$, satisfying:
+\begin{enumerate}
+  \item \emph{Local order compatibility (\code{src/New/Model/Gaussian/ProductFormula/Defs.lean:145}):} For every $a \in \pfrak^e$, the row $(a\;\; 1)$ with column labels $(0,0)$ and $(0,-e)$ satisfies $\Delta_\pfrak((a\;\; 1)) = -e$, expressing $a\, o \subseteq \pi^e o$ on the base lattice $o$.
+  \item \emph{Hadamard loss bound (\code{src/New/Model/Gaussian/ProductFormula/Defs.lean:150--153}):} For every finite set $P$ of primes of $\Ocal_K$, every labelled matrix $v \in \mathrm{Mat}_{\rho \times \kappa}(\Ocal_K)$ surjective over $\Ocal_K$, and every label tuple $p$, writing $w_\pfrak = (\log N\pfrak)/[K:\QQ]$,
+  \[
+    0 \;\le\; \sum_{\pfrak \in P} w_\pfrak \bigl(J(v, p) - \Delta_\pfrak(v, p)\bigr)
+      \;\le\; \sum_{j \in \rho} \log\Bigl(\sum_{i \in \kappa} \house(v_{j,i})\Bigr).
+  \]
+\end{enumerate}
+Moreover, realizing $J$ as a \code{PlaceModule} (\code{LogVolume/Realization.lean}) and taking step limits $o \cap U(cx, c\beta) \pmod{\pi^n o}$ as $c \to \infty$ (\code{Model/OfLogVolume.lean}) produces a \code{GaussianModel K} generated by its steps.
+\end{theorem}
+
+The toy model clarifies the meaning of $J$ and $\Delta_\pfrak$: when all profiles vanish ($x_i = 0$), $J(v)$ behaves as $\max_I \sum_{i \in I} \beta_i$ over nonzero maximal minors $v_I$, whereas $\Delta_\pfrak(v)$ behaves as $\max_I (\sum_{i \in I} \beta_i - \ord_\pfrak(\det(v_I)))$.
+The loss $J - \Delta_\pfrak$ is thus bounded by $\ord_\pfrak(\det(v_I))$, whose $w_\pfrak$-weighted sum over primes is bounded by the logarithm of the house of $\det(v_I)$ and hence by $\sum_j \log \sum_i \house(v_{j,i})$ by the product formula and Hadamard's inequality.
+Extending $\Delta_\pfrak$ to all algebraic integers $\Ocal_{\overline{K}}$ guarantees that the special fiber $o/\pi o$ at $\pfrak \mid p$ becomes a module over the algebraically closed field $\Fpbar$, preparing Pillar~5.
+
+\section{Pillar~4: ``The Definition'': Adelic Models, Rees Lattices, and the Slope Inequality}
+\label{sec:pillar4}
+
+Step~4 (\code{src/New/Model/Adelic/Defs.lean} and \code{src/New/Model/Adelic/Main.lean}, $265$ cumulative files, $45{,}661$ non-empty LOC) constructs the central object of the entire December~2026 architecture: an \code{AdelicModel K}.
+In the wider literature surrounding these proofs~\cite{rubinstein2026,eto2026}, this structure is informally nicknamed ``The Definition'' because every single one of the $41$ headline theorems in \code{lsernau/abc-lean}---including both \code{Theorems.Abc} and \code{Theorems.Riemann}---builds directly on its existence (\code{AdelicModel.nonempty}) without ever peeking back inside Pillars~1--3.
+
+\subsection{Axiomatics of an Adelic Model}
+\label{subsec:p4-defs}
+
+An adelic model imitates a Hermitian vector bundle over $\Ocal_K$ in the sense of Arakelov~\cite{arakelov1974}, but with two crucial departures: its rank is a real continuous dimension normalized to $\dim W = 1$, and no archimedean Hermitian norm is placed directly on $W$; instead, houses of integral matrix entries govern archimedean size through an invariant Schmidt-type height~\cite{schmidt1967} $\eta$ on definable subspaces.
+
+\begin{definition}[Adelic Model]
+\label{def:adelic-model}
+Let $K$ be a number field (see \code{src/New/Model/Adelic/Defs.lean:52--93}). An \emph{adelic model} $\Acal : \code{AdelicModel}\ K$ extends a \code{GaussianModel K} (module $W$, filtrations $\Fcal(x)$, steps $\Fcal(x)_b$, definable subspaces $\Acal.\mathrm{Definable}$) with five additional pieces of data and axioms:
+\begin{enumerate}
+  \item \emph{Density (\code{src/New/Model/Adelic/Defs.lean:55}):} For every finite arity $I$, the definable subspaces are dense in $W^I$ under the metric $d(S,T) = \dim(S+T) - \dim(S \cap T)$.
+  \item \emph{Thin Gaussian tails (\code{src/New/Model/Adelic/Defs.lean:60--61}):} Truncating the jumps of $\Fcal(x)$ outside $[-r, r]$ ($r \in \RR_{\ge 0}$) satisfies the Chernoff-type bound
+  \[
+    \mathrm{dist}\bigl(\Fcal(x),\, \Fcal(x).\mathrm{truncate}(r)\bigr)^2 \;\le\; \exp\bigl(2^{17} \|\Fcal(x)\|^2 + 5 - r\bigr).
+  \]
+  \item \emph{Global lattices (\code{src/New/Model/Adelic/Defs.lean:63}):} A family \code{lattices} assigning to every prime $\pfrak$ of $\Ocal_K$ an equivariant $\Ocal_{\overline{K}}$-lattice structure $\mathrm{lat}_\pfrak(S, n)$ (mod $\pi^n$) realizing integral points of subspaces $S$.
+  \item \emph{Mod-$\pi$ additivity (\code{src/New/Model/Adelic/Defs.lean:70--72}):} Setting $V_\pfrak(\xi, c) = \mathrm{lat}_\pfrak(\Fcal(\xi)_c, 1)$ for finitely supported real coefficient vectors $\xi, \zeta$ and $a, b \in \RR$,
+  \[
+    V_\pfrak(\xi, a) \cap V_\pfrak(\zeta, b) \;\le\; V_\pfrak(\xi + \zeta, a + b) \;\le\; V_\pfrak(\xi, a) + V_\pfrak(\zeta, b).
+  \]
+  This double inclusion ensures that the special fiber $\Acal.\mathrm{fibre}(\pfrak)$ modulo $\pi$ inherits additivity and forms a \code{GaussianModel} over $\Fpbar$ (\code{src/New/Model/Adelic/Reduction.lean}).
+  \item \emph{Invariant subspace height $\eta$ (\code{src/New/Model/Adelic/Defs.lean:79--93}):} A real-valued function $\eta : \Acal.\mathrm{Definable} \to \RR$ obeying three laws:
+  \begin{align*}
+    \eta(A \oplus B) &= \eta(A) + \eta(B), & &\text{($\eta$\code{\_add}, line~81)}\\
+    \eta(A \cap \ker p) + \mathrm{index}_{s,n}(p, A) &\le \eta(A) + \mathrm{hadamardSize}(p), & &\text{($\eta$\code{\_infKer\_add\_le}, line~87)}\\
+    \eta(g \cdot A) &= \eta(A) \quad (g \in \code{LocalPerm}), & &\text{($\eta$\code{\_smul}, line~93)}
+  \end{align*}
+  where $p \in \mathrm{Mat}_{J \times I}(\Ocal_K)$ is any integral matrix, $\mathrm{hadamardSize}(p) = \sum_{j \in J} \log(1 + \sum_{i \in I} \house(p_{j,i}))$, and $\mathrm{index}_{s,n}(p, A)$ sums $w_\pfrak$ times the length of $\mathrm{lat}_\pfrak(pA, n) / p\,\mathrm{lat}_\pfrak(A, n)$ over $\pfrak \in s$.
+\end{enumerate}
+\end{definition}
+
+Look closely at the second height law ($\eta$\code{\_infKer\_add\_le}).
+It is the exact axiom that rules out the trivial solution $\eta \equiv 0$.
+In the classical toy model $W = \QQ$, let $A \subseteq \QQ^2$ be the line spanned by a primitive coprime column $(a, b)$ with $a \neq 0$, and let $p = (1\;\; 0)$.
+Then $\mathrm{hadamardSize}(p) = \log 2$, $A \cap \ker p = 0$, and the image of integral points of $A$ under $p$ is $a\ZZ \subseteq \ZZ$, which has logarithmic index $\log |a|$.
+The law immediately forces $\eta(A) \ge \eta(0) + \log |a| - \log 2$; symmetrically $\eta(A) \ge \eta(0) + \log \max(|a|, |b|) - \log 2$, recovering Schmidt's logarithmic height~\cite{schmidt1967}.
+
+\subsection{Hadamard Consistency, Markov--Kakutani Existence, and \texorpdfstring{\code{AdelicModel.nonempty}}{AdelicModel.nonempty}}
+\label{subsec:p4-existence}
+
+To construct $\eta$ from the family $(J, (\Delta_\pfrak)_\pfrak)$ of Pillar~3, \code{Lattices/BuiltFrom.lean} defines an inductive pricing relation \code{Builds} $A\ B\ x$ recording chains of three moves from a definable subspace $A$ to $B$ at total cost $x$: adding $k$ steps $\Fcal(x_i)_{b_i}$ as direct summands (cost $k \log 2$), cutting by integral equations $p x = 0$ (cost $\mathrm{hadamardSize}(p) - \mathrm{index}_{s,n}(p, A)$), and selecting coordinates via a projection matrix (cost $0$).
+
+\begin{theorem}[Hadamard Bound, Invariant Height, and Existence of Adelic Models]
+\label{thm:adelic-nonempty}
+Let $K$ be a number field.
+\begin{enumerate}
+  \item \textbf{(\code{hadamardBound}, \code{src/New/Model/Adelic/Lattices/Hadamard.lean:185})} For the local lattices induced by $(J, (\Delta_\pfrak)_\pfrak)$, zero cannot be built from zero at a negative price: whenever \code{Builds} $0\ 0\ x$ holds, one has $x \ge 0$.
+  \item \textbf{(\code{exists\_invariant\_height}, \code{src/New/Model/Adelic/Degree/Existence.lean:82--102})} Assuming \code{hadamardBound}, there exists an additive, \code{LocalPerm}-invariant height $\eta : G.\mathrm{Definable} \to \RR$ obeying $\eta(B) \le \eta(A) + x$ for every \code{Builds} $A\ B\ x$.
+  \item \textbf{(\code{AdelicModel.nonempty}, \code{src/New/Model/Adelic/Main.lean:83--109})} Every number field $K$ admits an adelic model: \code{Nonempty (AdelicModel K)}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Source-Anchored Outline]
+In~(1), \code{src/New/Model/Adelic/Lattices/Hadamard.lean:95--216} tracks \emph{Hadamard constants} $y \ge 0$ bounding the \emph{count defect} $\delta(s, A, n, v, d)$: the $w_\pfrak$-weighted difference between the number of linear conditions imposed by congruences $v x \equiv 0$ on the trivial-valuation lattice (from $J$) and on the local lattice at $\pfrak$ (from $\Delta_\pfrak$).
+Step~3's Hadamard loss bound assigns a product of $k$ steps the Hadamard constant $k\log 2$ (\code{isHadamardConst\_box}, \code{src/New/Model/Adelic/Lattices/Hadamard.lean:100}); coordinate selection preserves the constant (\code{src/New/Model/Adelic/Lattices/Hadamard.lean:127}); and intersecting with $\ker p$ raises it by at most $\mathrm{hadamardSize}(p) - \mathrm{index}(p, A)$ because the trivial valuation loses zero index (\code{truncatedIndex\_trivialLattices\_le}, \code{src/New/Model/Adelic/Lattices/Hadamard.lean:58}) while the prime lattices lose $\mathrm{index}(p, A)$ (\code{src/New/Model/Adelic/Lattices/Hadamard.lean:149--170}).
+Since every Hadamard constant of $0$ is nonnegative (\code{src/New/Model/Adelic/Lattices/Hadamard.lean:121}), any closed cycle \code{Builds} $0\ 0\ x$ satisfies $x \ge 0$.
+
+In~(2), every definable subspace is built from $0$ at some finite price and projects back to $0$ at price $0$ (\code{exists\_builds}, \code{src/New/Model/Adelic/Degree/Existence.lean:40--56}), so \code{Builds} forms a consistent price list (\code{isPriceList\_builds}, \code{src/New/Model/Adelic/Degree/Existence.lean:69--76}).
+By a Hahn--Banach~\cite{hahn1927} / Markov--Kakutani~\cite{kakutani1938} separation theorem (\code{src/Lib/Analysis/Normed/MarkovKakutani.lean}), the set \code{additiveValues} of additive price-respecting functions $\varphi$ is nonempty, convex, and compact in the product topology.
+Because any finite subset of \code{LocalPerm} acts on finitely many sites and therefore generates a finite subgroup (\code{src/New/Model/Adelic/Degree/Existence.lean:92--96}), averaging over finite subgroups yields a \code{LocalPerm}-invariant fixed point $\eta$.
+Part~(3) assembles $G$, its local lattices, Chernoff tails, step inclusions, and $\eta$ directly into \code{AdelicModel K} (\code{src/New/Model/Adelic/Main.lean:98--109}).
+\end{proof}
+
+\subsection{Arakelov Box Degree, Rees Lattices, Slope Inequality, and Pencil Capacity}
+\label{subsec:p4-slope}
+
+From $\eta$ alone, \code{src/New/Model/Adelic/Degree/SlopeInequality.lean} recovers an Arakelov-style degree and Bost's slope inequality~\cite{bost1996,bost2001}.
+A \emph{presentation} $P = (A, p, q)$ of a subspace $S \subseteq W^I$ (\code{SlopeInequality.lean:61--69}) writes $S = p(A)$ with $A$ definable, $p \in \mathrm{Mat}_{I \times J}(\Ocal_K)$, and $q \in \NN_+$, representing the quotient norm from $p/q$.
+Its degree (\code{Presentation.deg}, \code{SlopeInequality.lean:89}) is
+\[
+  \deg(P) = \eta(A \cap \ker p) + \sum_{\qfrak} w_\qfrak\,\mathrm{index}_\qfrak(p, A) - \eta(A) - (\log q)\dim(S).
+\]
+A presentation \emph{fits in} the box with log radii $l : I \to \RR$ (\code{FitsIn}, \code{SlopeInequality.lean:229}) if $\mathrm{mass}(p_j) \le q e^{l_j}$ for each row $j$.
+The \emph{box degree} of $S$ (\code{AdelicModel.boxDeg}, \code{SlopeInequality.lean:317}) is the supremum over all fitting presentations:
+\[
+  \boxdeg_l(S) = \sup\bigl\{\deg(P) : P \text{ presents } S \text{ and } P.\mathrm{FitsIn}(l)\bigr\}.
+\]
+For a filtration $y \in \Acal.M.\mathrm{Filtration}$ with finitely many definable steps, its \emph{filtration height} (\code{AdelicModel.height}, \code{SlopeInequality.lean:405}) is minus the Lov\'asz integral of $\boxdeg_0$:
+\[
+  \mathrm{height}(y) = -\int_{-\infty}^{\infty} \bigl(\boxdeg_0(y_a) - \mathbf{1}_{a \le 0}\,\boxdeg_0(W)\bigr)\,da.
+\]
+Finally, given a finite set of primes $s$ and filtrations $x_\pfrak$ at each $\pfrak \in s$, replacing the base integral lattice $o$ at $\pfrak$ by the \emph{Rees lattice} $\Lambda(x_\pfrak) = \sum_a \pi^{-a}\mathrm{lat}_\pfrak((x_\pfrak)_a)$ shifts the degree by the local pairing $\mathrm{pair}_s(\mathbf{1}_S, x)$, defining the \emph{adelic box degree} (\code{adelicDeg}, \code{SlopeInequality.lean:412--413}):
+\[
+  \adelicdeg_{s,l,x}(S) = \boxdeg_l(S) + \sum_{\pfrak \in s} w_\pfrak\, b_\pfrak(\mathbf{1}_S, x_\pfrak).
+\]
+
+\begin{theorem}[Upper Boundedness, Supermodular Slope Inequality, and Pencil Laws]
+\label{thm:adelic-slope}
+Let $\Acal$ be an adelic model over a number field $K$.
+\begin{enumerate}
+  \item \textbf{(\code{bddAbove\_boxDeg}, \code{SlopeInequality.lean:374})} For fixed log radii $l : I \to \RR$, $\boxdeg_l(S)$ is uniformly bounded above independently of $S$: every fitting presentation satisfies $\deg(P) \le \sum_j \log(2(2+e^{l_j})) - \deg(\mathrm{self}(\top, 1))$ (\code{SlopeInequality.lean:266}).
+  \item \textbf{(\code{slope\_inequality}, \code{SlopeInequality.lean:428--451})} Let $S \subseteq W^I$ and $U \subseteq W^J$ be definable, let $t \in \mathrm{Mat}_{J \times I}(\Ocal_K)$ map the log-radius box $l$ plus $u$ into $v$ (i.e., $\sum_i \house(t_{j,i}) e^{l_i} + e^{u_j} \le e^{v_j}$ for all $j$), and suppose $t \in \mathrm{reesHom}_\pfrak(S, x_\pfrak, z_\pfrak)$ for every $\pfrak \in s$. Setting $Z = S \cap t^{-1}U$ and $V = tS + U$, one has
+  \[
+    \adelicdeg_{s,l,x}(S) + \adelicdeg_{s,u,z}(U)
+    \;\le\;
+    \adelicdeg_{s,l,x}(Z) + \adelicdeg_{s,v,z}(V).
+  \]
+  \item \textbf{(\code{capacity\_bound}, \code{Pencil/Capacity.lean:443}; \code{height\_fibre\_harderNarasimhanFiltration\_le}, \code{Pencil/Law.lean:397})} Place definable filtrations $y_v$ with bounded integer jumps at marked points $v \in \{\infty, -1, \dots, -k\} \subset \PP^1$, and let $w$ be the fiber of their Harder--Narasimhan filtration at a fraction $t/Q$ ($\gcd(t,Q) = 1$) congruent to $v$ modulo $u_v \in \{Q, t+Q, \dots, t+kQ\}$. Up to an error independent of $t$ and $Q$,
+  \[
+    \mathrm{height}(w) + (\log Q)\|w\|^2 \;\le\; \sum_v \bigl(\mathrm{height}(y_v) + b_{u_v}(w, y_v)\bigr).
+  \]
+\end{enumerate}
+\end{theorem}
+
+The proof of \code{slope\_inequality} (\code{SlopeInequality.lean:435--451}) is strikingly transparent: given presentations $P_0, Q_0$ of $S, U$, expand both fractions to a common denominator $q$ without lowering degree (\code{FitsIn.exists\_expand}, line~235), form the block presentations $P \cap t^{-1}Q$ and $tP + Q$, cancel $\eta$ via $\eta(A \oplus B) = \eta(A) + \eta(B)$ and $\ker(P \cap t^{-1}Q) = \ker P \oplus \ker Q$, and apply the local prime-by-prime supermodularity of index plus pairing (\code{deg\_add\_deg\_le}, line~174).
+Because $\boxdeg_l$ is uniformly bounded above, dividing filtration heights by $k! \to \infty$ in Pillar~6 kills all fixed additive errors and produces a genuinely nonnegative Arakelov height on limit filtrations.
+
+\section{Pillar~5: Mod-\texorpdfstring{$p$}{p} Digits, Self-Absorbing Families, and Spectral Measures}
+\label{sec:pillar5}
+
+Step~5 (\code{src/New/ModP/SpectralMeasure/Main.lean}, $128$ cumulative files, $24{,}670$ non-empty LOC) moves to characteristic $p$, working in a \code{GaussianModel} $W$ over $\Fpbar$ (supplied by the special fiber $\Acal.\mathrm{fibre}(\pfrak)$ of Pillar~4 at a prime $\pfrak \mid p$).
+Its objective is subtle and decisive: given a uniform random residue $E \in \ZZ/p^n\ZZ$, decompose its information filtration $\mathcal{I}(E)$ into a continuous spectrum of character components indexed by a multiplicative scale parameter $\mu \in (1/\hfrak, p/\hfrak]$ with Haar measure $d\mu/\mu$, and endow those digit filtrations with an action of the Witt vector ring $W_p(\Fpbar)$~\cite{witt1937}.
+
+\subsection{Entropy, Self-Absorbing Families, and Saturation on \texorpdfstring{$\PP^1(\Fpbar)$}{P1(Fp-bar)}}
+\label{subsec:p5-saturation}
+
+For any discrete random variable $Z$ reading finitely many sites of the sample space, conditioning the Gaussian model on $Z$ defines an \emph{information filtration} $\mathcal{I}(Z)$ whose squared norm equals the Shannon entropy of $Z$: $\|\mathcal{I}(Z)\|^2 = H(Z)$ (\code{norm\_info\_sq}, \code{ModP/Family/Entropy.lean}).
+A \emph{centered family} $f$ on a finite abelian group $\Gamma$ attaches to every uniform $\Gamma$-valued random variable $E$ a filtration $f(E)$ of $W$.
+Write $f \le g$ (absorption) if $f(E + D) \cadd g(D) = f(E) \cadd g(D)$ for independent uniform $E, D$.
+
+\begin{definition}[Self-Absorbing Family and Saturation]
+\label{def:self-absorbing}
+Following \code{src/New/ModP/Family/Lattice.lean:42} and \code{src/New/ModP/Saturation/Basic.lean:66--140}, a centered family $f$ on $\Gamma$ is \emph{self-absorbing} (\code{IsSelfAbsorbing}, \code{src/New/ModP/Family/Lattice.lean:42}) if $f \le f \le \varrho\,\mathcal{I}$ for some scalar $\varrho \ge 0$.
+The families $\mathcal{I}(E \bmod H)$ behave like indicator functions of dual character subgroups $H^\perp \subseteq \widehat{\Gamma}$ and generate a metric lattice of \emph{indicators} whose dimension ranges continuously over $[0, n\log p]$.
+
+For a self-absorbing family $f$ on $\ZZ/p^n\ZZ$, place the translates $f(E + a D)$ as parabolic weights at the $p$ points $a \in \FF_p \subset \PP^1(\Fpbar)$ and a candidate weight $w(D)$ at $\infty$.
+One says $w$ \emph{saturates} $f$ (\code{Saturation/Basic.lean}) if the resulting Harder--Narasimhan filtration on $\PP^1$ attains the maximal possible squared norm $\|w\|^2 + \|p f\|^2$.
+By \code{isLeast\_leastSaturating} (\code{src/New/ModP/Saturation/Least.lean:96}), every self-absorbing $f$ admits a least saturating self-absorbing weight $\lceil f \rceil = f.\mathrm{leastSaturating}$.
+\end{definition}
+
+Why does $\lceil f \rceil$ discover a continuous spectral parameter?
+A finite-dimensional model reveals the entire mechanism (\code{ModP/SpectralMeasure/Main.lean:34--43}).
+In the rank-$2$ bundle $\Ocal_{\PP^1}^2$, place weight $t$ on the line spanned by $(1, a)$ at each $a \in \FF_p$ and weight $w$ on the line $(0,1)$ at $\infty$.
+For any $q = p^j$, the subbundle spanned by $(1, T^q)$ has degree $-q$ and meets each line $(1,a)$ to order $q$ (because $a^q = a$ in $\FF_p$!).
+Its parabolic degree $p\min(t, q) + \min(w, q) - q$ reaches the full $p t$ if and only if $t \le q \le w$.
+Hence the smallest weight $w$ achieving saturation is $t$ \emph{rounded up to the next power of $p$}!
+In general, Frobenius fixes $\FF_p$ and multiplies bundle degrees by $p$, giving three exact rounding laws:
+\[
+  f \le \lceil f \rceil \le p f
+  \qquad\text{and}\qquad
+  \lceil p f \rceil = p \lceil f \rceil.
+\]
+Thus $\lceil \cdot \rceil$ partitions the character indicators across arcs of the multiplicative circle $\RR_{>0} / p^{\ZZ}$.
+Scaling the Gaussian filtrations rotates the circle while preserving dimensions, forcing dimension to be strictly proportional to Haar arc length (\code{val\_outerPart\_arcPart}).
+
+\subsection{Spectral Measures, Digit Filtrations, and Witt Osculating Curves}
+\label{subsec:p5-spectral}
+
+Unrolling the circle via the exponential parameterization $\varphi(u) = p^u / \hfrak : [0,1] \to [1/\hfrak, p/\hfrak]$ yields the main theorem of Pillar~5.
+
+\begin{theorem}[Spectral Measures, Digit Isometry, and Witt Osculating Curves]
+\label{thm:modp-main}
+Let $p$ be a prime, $W : \code{GaussianModel}\ \Fpbar$, and $\hfrak \in \RR_{>0}$.
+\begin{enumerate}
+  \item \textbf{(\code{exists\_spectralMeasure}, \code{src/New/ModP/SpectralMeasure/Main.lean:105--137})} There exists a \code{SpectralMeasure W} $\hfrak$ (\code{SpectralMeasure/Defs.lean:121}) assigning to each $n \in \NN$ a bounded-lattice homomorphism $U \mapsto e(n, U)$ from measurable subsets $U \subseteq \RR$ to indicators on $\ZZ/p^n\ZZ$ such that:
+  \begin{itemize}
+    \item $\mathrm{val}(e(n, U)) = n \int_{U \cap (1/\hfrak, p/\hfrak]} \frac{d\mu}{\mu}$;
+    \item reduction $g : \ZZ/p^n\ZZ \to \ZZ/p^k\ZZ$ satisfies $\mathrm{restrict}_g(e(k, U)) \le e(n, U)$;
+    \item for every indicator $Y$ killed by $p$ and every threshold $\theta > 0$, the step $\{\lceil Y \rceil \ge \theta\}$ equals $e(n, \{\mu : \hfrak\mu \ge \theta\}) \sqcap Y$.
+  \end{itemize}
+  \item \textbf{(\code{inner\_filtration}, \code{src/New/ModP/SpectralMeasure/Laws.lean:192--193})} Every decreasing sequence of nonnegative weight functions $a = (a_0 \ge a_1 \ge \cdots \ge 0)$ of $\mu$ defines a digit filtration $\zeta(a)$ obeying the exact $L^2$-isometry
+  \[
+    \langle \zeta(a),\, \zeta(b) \rangle = \sum_{i = 0}^{n-1} \int_{1/\hfrak}^{p/\hfrak} a_i(\mu)\, b_i(\mu)\,\frac{d\mu}{\mu}.
+  \]
+  \item \textbf{Teichm\"uller action and Taylor flags.} For weights supported on $\{0, \hfrak\mu/p^k\}$, the theorem \code{exists\_isTeichmullerAction\_unit} (\code{src/New/ModP/SpectralMeasure/OsculatingCurve.lean:391}) constructs an action of the Witt vector ring $W_p(\Fpbar)$ on the character carrier via Teichm\"uller homotheties. Consequently, for interlaced weight families $A$ on Taylor coefficients of random polynomials, the digit flags $\mathrm{taylorFlag}_S(A, t)$ obey a sharp lower bound against Harder--Narasimhan fibers on $\PP^1(\Fpbar)$ controlled by the orbit degree bound (\code{le\_inner\_taylorFlag\_fibre\_hnFiltration}, \code{src/New/ModP/SpectralMeasure/OsculatingCurve.lean:625--632}).
+\end{enumerate}
+\end{theorem}
+
+The band weight $\mathrm{band}(\mu) = \mu\,\mathbf{1}_{(1/2, 3/2]}(\mu)$ has $L^2(d\mu/\mu)$-norm $\int_{1/2}^{3/2} \mu^2 \frac{d\mu}{\mu} = \frac{1}{2}((3/2)^2 - (1/2)^2) = 1$, providing unit-variance digits on which the Teichm\"uller action of $W_p(\Fpbar)$ acts cleanly.
+That action is the exact hinge enabling mod-$p$ Witt polynomials to act as derivatives in Pillar~7.
+
+\section{Pillar~6: Characteristic-Zero Lift and the Fraction Height Bound}
+\label{sec:pillar6}
+
+Pillar~6 spans two closely linked stages: Step~6(a) (\code{src/New/Lift/FullNorm/Main.lean}, $486$ cumulative files, $88{,}044$ non-empty LOC), which lifts mod-$P$ digit filtrations back to characteristic zero over a number field $F$ where Arakelov heights exist; and Step~6(b) (\code{src/New/WittVanishing/FractionHeight/Main.lean}, $511$ cumulative files, $93{,}713$ non-empty LOC), which proves that the lifted height of a rational linear combination with denominator $t_0^i$ concentrates at the primes dividing $t_0$.
+Notice in Figure~\ref{fig:dag} that Step~6(a) is the last pillar completely shared between \code{Theorems.Abc} and \code{Theorems.Riemann}; immediately after it, the proof bifurcates.
+
+\subsection{The Filtration Cone, Full Norm, and Lifting by Cutting at Level $s$}
+\label{subsec:p6-lift}
+
+Let $\Acal$ be an adelic model over a number field $F$ (Pillar~4).
+The \emph{filtration cone} $A = \code{FiltrationCone}\ F$ (\code{src/New/Lift/FiltrationCone/Defs.lean:135--139}) packages $\Acal$ with its CAT(0) ultrapower of bounded sequences of filtrations $y_k$ of $W$ scaled by $1/k!$.
+Dividing jumps and degrees by $k! \to \infty$ achieves two miracles simultaneously:
+(i)~all fixed additive errors in Pillar~4's degree bounds vanish, yielding a genuinely nonnegative Lipschitz-envelope height $H_\Lambda(x) = \code{lipschitzHeight}\ \Lambda\ x \ge 0$ (\code{Lift/Height/Lipschitz.lean:101,115}) with $H_\Lambda(\mathcal{I}(Z)) = 0$ and submodularity up to local pairings (\code{lipschitzHeight\_inf\_add\_sup\_le}, \code{Lipschitz.lean:555}); and
+(ii)~reducing modulo a sequence of large primes $P \to \infty$ gives an isometric cone embedding $A.\mathrm{reduce}$ into the ultrapower of mod-$P$ Gaussian models.
+
+For a random integral vector $V : \Omega \to \Ocal_F^\kappa$ depending on finitely many sites and compactly supported digit weights $a$, the mod-$P$ digit filtration $\zeta_P(a)$ is defined only at uniform residues $E$.
+One therefore forms $\zeta_P(a)(E) \cadd \zeta_P(a)(E + V)$, projects conditionally onto the sites of $V$, and takes the limit $\tau_a V$ as $P \to \infty$.
+The \emph{digit point} $\zeta_a V \in A$ is the centered point of $A$ whose reduction $A.\mathrm{reduce}(\zeta_a V)$ lies nearest to $\tau_a V$.
+Always $\|\zeta_a V\| \le \|\tau_a V\| \le \|a\|$, where $\|a\|^2 = \sum_k \sum_i \int a_{k,i}(\mu)^2 d\mu/\mu$.
+One says $V$ has \emph{full norm} for $a$ (\code{HasFullNorm}, \code{Lift/DigitPoint/DigitFiltration.lean:328}) if $\|\tau_a V\| = \|a\|$.
+
+\begin{theorem}[Full-Norm Characteristic-Zero Lift]
+\label{thm:fullnorm-lift}
+Let $A : \code{FiltrationCone}\ F$ and let $a : \kappa \to \code{DigitProfile}$ be compactly supported (\code{src/New/Lift/FullNorm/Main.lean:457--479}).
+\begin{enumerate}
+  \item \textbf{(\code{eventually\_lifts}, \code{src/New/Lift/FullNorm/Main.lean:457--468})} For all sufficiently uniform random vectors $V \in \Ocal_F^\kappa$ (in the filter \code{uniformVectors}, \code{src/New/Lift/FullNorm/Main.lean:284}), the limit digit filtration $\tau_a V$ lies in the image of $A.\mathrm{reduce}$ on centered points.
+  \item \textbf{(\code{HasFullNorm.reduce\_digitPoint}, \code{src/New/Lift/FullNorm/Main.lean:476--479})} Whenever $V$ has full norm for $a$, $\tau_a V$ lifts to characteristic zero without loss:
+  \[
+    A.\mathrm{reduce}(\zeta_a V) = \tau_a V.
+  \]
+  Consequently, all mod-$P$ algebraic laws (additivity $\zeta_{a+b} V = \zeta_a V \cadd \zeta_b V$, inner-product isometry $\langle \zeta_a V, \zeta_b V \rangle = \langle a, b \rangle$, translation absorption, and Harder--Narasimhan interpolation \code{fibre\_hnFiltration\_eq\_coneAdd}, \code{src/New/Lift/FullNorm/Interpolation.lean:117}) hold literally in characteristic zero inside $A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Source-Anchored Mechanism]
+In \code{src/New/Lift/FullNorm/Main.lean:199--479}, fix an unramified degree-one prime $v$ over a rational prime $p$.
+For a single period $(lo, p\cdot lo]$ and uniform vectors modulo $p^n$, counting over $\PP^1(\FF_p)$ forces $\zeta_a V$ to record $V \bmod p^r$ with full norm, so periods lift (\code{eventually\_hasFullNorm\_and\_lifts\_period}, line~312).
+The decisive bootstrap tool is \emph{cutting weights at level $s$} (\code{lifts\_and\_coneAdd\_info\_eq}, lines~206--274, and \code{lifts\_of\_cut}, lines~352--368): write $c = b + a$ with $b = \min(c, s)$ and $a = (c - s)_+$.
+If $c$ lifts at all sufficiently uniform vectors, add independent uniform noise $H$ to $V$ so that $V + H$ lifts to $x$; adjoining $s\,\mathcal{I}(G)$ absorbs $V$ in weights $\le s$ while $C\,\mathcal{I}(Z)$ absorbs $H$ in all weights, decoupling $x \cadd s\mathcal{I}(G) \cadd C\mathcal{I}(Z) = (\zeta_a V \cadd s\mathcal{I}(G)) \cadd (\zeta_b H \cadd C\mathcal{I}(Z))$ and forcing $A.\mathrm{reduce}(\zeta_a V) = \tau_a V$.
+Cutting the sum of two overlapping periods $(t, pt] + (lo, p\cdot lo]$ at level $s = 1$ isolates their intersection $(lo, hi]$, lifting arbitrary windows (\code{lifts\_window}, line~377).
+Density of step functions in the closed lift cone (\code{lifts\_smul\_window}, line~414) and induction on digit depth prove \code{eventually\_lifts} (line~457); a final cut at $s = 0$ proves \code{HasFullNorm.reduce\_digitPoint} (line~476).
+\end{proof}
+
+\subsection{Step~6(b): Mixed-Radix Interpolants and the Fraction Height Bound}
+\label{subsec:p6-fraction}
+
+Over $\QQ$, a reduced fraction $y = N / t_0^i$ with $|N| \le t_0^i$ has Weil height $i\log t_0$, concentrated entirely at the primes dividing $t_0$.
+Step~6(b) (\code{src/New/WittVanishing/FractionHeight/}) establishes the exact filtration-cone analogue for the digit point $\xi$ of a linear combination $Y = \sum_{\beta} z_\beta G_\beta$ whose coefficients $z_\beta / t_0^d = x_\beta / t_0^{r_\beta}$ have small house.
+The idea is as bold as it is concrete: construct a multivariate integer polynomial $\Psi$ with small coefficients in a mixed radix such that $\Psi - y$ vanishes to order $j$ at a fractional centre $(1/(2t_0), 1/2, 1/4, 1/16, \dots)$, then slide the centre from small integers (where heights are negligible) to the fractional centre one variable at a time using Pillar~4's pencil law (\code{height\_fibre\_harderNarasimhanFiltration\_le}) and Pillar~6(a)'s HN interpolation (\code{fibre\_hnFiltration\_eq\_coneAdd}).
+Interlaced digit weights (\code{isInterlacedWithSmallGaps\_low}, \code{src/New/WittVanishing/FractionHeight/Basic.lean:92}) and degree-balanced infinity weights (\code{isDegreeBalancedBy\_of\_eq\_smul\_low}, \code{src/New/WittVanishing/FractionHeight/Basic.lean:110}) certify every move.
+
+Each move introduces a spurious denominator factor $2^a$ (when using binary mixed radix $\ell = 2$) or $3^b$ (when using ternary mixed radix $\ell = 3$).
+How does the proof kill the spurious $2$-adic and $3$-adic heights?
+By running \emph{both} radices and exploiting coprimality $\gcd(2^a, 3^b) = 1$!
+Write $c(u) = H_{3\Lambda}(s) - \mathrm{excess}_u(s, \omega)$ for the residual height with respect to the divisor pairing $b_u$ at $u$.
+By modularity of the excess on coprime factors (\code{IsSmallSystem.htSubExcess\_le\_of\_two\_centres}, \code{src/New/WittVanishing/FractionHeight/Main.lean:49--76}),
+\[
+  c(t_0) + c(t_0 2^a 3^b) = c(t_0 2^a) + c(t_0 3^b).
+\]
+Both right-hand terms are at most $J / U^2$ by the pencil-law moves, while general position forces $c(t_0 2^a 3^b) \ge -\theta$, immediately trapping $c(t_0) \le J/2$!
+Projecting away the independent polynomial noise $D' a$ (\code{ht\_sub\_pair\_le\_of\_independent}, \code{src/New/WittVanishing/FractionHeight/Main.lean:121}) and dropping the extra weight $4 W^4$ yields the main theorem of Step~6(b):
+
+\begin{theorem}[Fraction Height Bound]
+\label{thm:fraction-height}
+In \code{SmallInterpolants.ht\_sub\_pair\_le} (\code{src/New/WittVanishing/FractionHeight/Main.lean:285--337}), let $S : \code{HeightScales}\ F\ n$ have fast-growing scales $W \ll U \ll J$, let $R \subseteq \Ocal_F$ possess small interpolants, and let $t_0 \in \NN$ satisfy $J \le W^4 \log t_0 \le 2J$.
+Let $G_\beta$ ($\beta \in \gamma$, $|\gamma| \le W$) be a digit-uniform tuple of rational integers with $|G_\beta| \le e^U$, let $z_\beta / t_0^d = x_\beta / t_0^{r_\beta}$ have house $\le e^J$ with $r_\beta \le \kappa_\beta \le W^5$ and $x_\beta \in R$, and let $Y = \sum_\beta z_\beta G_\beta$ be digit-uniform.
+For any $0 < j \le n$, letting $\xi$ be the digit point of the $j$ lowest digits of $Y$ and $\eta$ the digit point weighting $G_\beta$ by $\kappa_\beta$,
+\[
+  S.\mathrm{ht}(\xi) - b_{t_0}(\xi, \eta) \;\le\; (1 + 8 n |\gamma|)\, J.
+\]
+As a direct corollary (\code{residualHeight\_linePoint\_le}, \code{src/New/WittVanishing/FiltrationLiouville/Fractions.lean:103--106}), the residual height of a fraction point $y = N / t_0^i$ with $\log\house(N) \le i\log t_0 + J$ is bounded by $(16\,|\mathrm{WittIndex}|\, n + 2)J$.
+\end{theorem}
+
+\section{Pillar~7: The Witt Vanishing Theorem}
+\label{sec:pillar7}
+
+Pillar~7 (\code{src/New/WittVanishing/Main.lean}, Step~8 of the upstream roadmap, $580$ cumulative files, $108{,}183$ non-empty LOC) is the hub of the Diophantine half of \code{lsernau/abc-lean} (having the highest in-degree among all \code{New} modules, as noted in our prior minimal-cone study~\cite{aksoy2026abcfurther}).
+It supplies the number-field replacement for the function-field product formula applied to derivatives: given an atlas of polynomial charts over $\Ocal_F$ whose multipliers achieve a place-averaged surplus over a point $x$ over $F$, it produces at arbitrarily large primes $p$ a characteristic-$p$ Witt-vector \emph{vanishing chain} forcing every pole-cleared Witt polynomial to decay rapidly and vanish at a specialization point $\pi$.
+
+\subsection{Atlases, Bounded Valuations, Pole Clearing, and Vanishing Chains}
+\label{subsec:p7-defs}
+
+Let $A$ be a commutative ring and $\eta = \iota \oplus \delta$ index finite sets of affine coordinates $\iota$ and formal inverses $\delta$ of polynomials $\mathrm{den}_r \in A[\iota]$.
+Following \code{src/New/WittVanishing/Atlas/Basic.lean:82--308} and \code{src/New/WittVanishing/Atlas/BoundedValuation.lean:137--154}:
+\begin{itemize}
+  \item A \emph{chart family} $\rho : \code{ChartFamily}\ A\ \eta$ (\code{src/New/WittVanishing/Atlas/Basic.lean:82}) specifies finite sets of charts $c$ and coordinates $i$, polynomials $z_{c,i} \in A[\eta]$, real weights $\tau_i$, multipliers $\lambda_c \in A[\eta]$, and a weighted-degree bound $\gamma \in \RR$.
+  \item An \emph{atlas} $\Acal : \code{Atlas}\ A\ \iota\ \delta$ (\code{src/New/WittVanishing/Atlas/Basic.lean:101}) bundles denominators $\mathrm{den} : \delta \to A[\iota]$ and a finite family $(\rho_j)_{j \in J}$ of chart families; its \emph{width} is $\Acal.\mathrm{width} = |\delta| + |\iota| + |J| + 2 + \sum_{j \in J} |\mathrm{Chart}_j|(|\mathrm{Coord}_j| + 2)$ (\code{src/New/WittVanishing/Atlas/Basic.lean:270}).
+  \item At a prime $p$, an $\Fpbar$-algebra $S$, a ring map $\sigma : A \to W_p(\Fpbar)$, and a Witt point $x : \eta \to W_p(S)$ of depth $n$, a \emph{bounded valuation} $V = (v, h) : \code{BoundedValuation}\ n\ x$ (\code{src/New/WittVanishing/Atlas/BoundedValuation.lean:137}) satisfies $\log v((x_\ell)_j) \le h p^j$ for all $\ell \in \eta$ and $0 \le j < n$. An element $G \in S$ belongs to $V.\code{decayGE}(k)$ (\code{src/New/WittVanishing/Atlas/BoundedValuation.lean:154}) if $\log v(G) \le -k h p^{n-1}$.
+  \item A family $\rho$ \emph{clears the poles} of $G \in S$ in degree $k$ at $v$ (\code{ClearsPoles}, \code{src/New/WittVanishing/Atlas/Basic.lean:142}) if whenever every coordinate $z_{c,i}(x)$ has depth-$n$ Witt size $\le \alpha\tau_i + r$ ($\alpha, r \ge 0$), the ghost-scaled product $\mathrm{gh}_{n-1}(\lambda_c(x))\cdot G$ satisfies $\log v(\mathrm{gh}_{n-1}(\lambda_c(x)) G) \le (\alpha\gamma + k r)p^{n-1}$.
+  \item A \emph{vanishing chain} $\Tcal : \Acal.\code{VanishingChain}\ n\ s\ k$ (\code{src/New/WittVanishing/Atlas/Basic.lean:209}) packages a prime $p$, an $\Fpbar$-algebra $S$, a Witt point $x$ of $\Acal$, sets $T_0, T_1, \dots$ of bounded valuations on $S$, and an $\Fpbar$-algebra homomorphism $\pi : S \to \Fpbar$ such that whenever a family $j$ clears the poles of $G \in \code{valuesDegreeLE}\ n\ k\ x$ on all $V \in T_i$, one has $G \in V.\code{decayGE}(k)$ for all $V \in T_{i+1}$, and $\pi(G) = 0$ whenever $i < s$.
+\end{itemize}
+
+\subsection{Statement and Four-Stage Proof Architecture}
+\label{subsec:p7-main}
+
+\begin{theorem}[Witt Vanishing Theorem and Pole-Free Height Bound]
+\label{thm:witt-vanishing}
+Let $F$ be a number field of degree $d = [F:\QQ]$ and discriminant $D_F$, let $\ell = 1 + \log d$, and let $R \subseteq \Ocal_F$ be an order with modulus $I$ and Minkowski threshold $\varphi$ (for $R = \Ocal_F$, $\varphi = 8\ell + \log|D_F|/d$).
+Let integers $a, s, n, Y \in \NN$ and reals $\Lambda, H \in \RR$ satisfy \code{InVanishingRange} (\code{src/New/WittVanishing/Range.lean:101}): $n > 0$, $Y \ge 256 n$, $s < a \le Y$, $\Lambda \ge 0$, and with $M_{\mathrm{van}} = (s+3)^2 a n$,
+\[
+  H \;\ge\; \max\Bigl(2 Y^2 \varphi,\;\; Y^{2^{35} M_{\mathrm{van}}}\,\ell^{2^{21} n},\;\; Y^{2^{13} M_{\mathrm{van}}}(\Lambda + E)\Bigr),
+\]
+where $E \ge 1$ is an interpolation threshold for $R$.
+Let $\Acal$ be an atlas over $\Ocal_F$ with $\Acal.\mathrm{width} \le a$ and polynomial size \code{SizeLE} $Y$ over $R.\mathrm{logHouseBall}(\Lambda)$, and let $x : \iota \oplus \delta \to F$ satisfy \code{HasLargeMultipliers} (\code{src/New/WittVanishing/Atlas/Basic.lean:294}) with height bound $H$ and surplus $g = H/Y^2$. Then:
+\begin{enumerate}
+  \item \textbf{(\code{Atlas.exists\_vanishingChain}, \code{src/New/WittVanishing/Main.lean:166--198})} For every $N \in \NN$, there exists a vanishing chain $\Tcal : \Acal.\code{VanishingChain}\ n\ s\ (Y^2)$ with characteristic $\Tcal.p > N$.
+  \item \textbf{Pole-free height bound} (\code{Atlas.affineAbsLogHeight\_lt}, \code{src/New/WittVanishing/Main.lean:228--272}). Suppose that the range hypothesis \code{InVanishingRange} holds with $s + 1$ rounds, $I_{\mathrm{pol}}$ is a finite index set satisfying $\Acal.\mathrm{width} + 2|I_{\mathrm{pol}}| + 3 \le a$, and $\mu : I_{\mathrm{pol}} \to \Ocal_F[\iota \oplus \delta]$ consists of small polynomials of size $Y$ whose zeroth Witt coordinates obey $v((\Tcal.\mathrm{value}(\mu_c))_0) \le 1$ on $T_s$ in every vanishing chain $\Tcal$ of depth $n$, $s + 1$ rounds, degree $Y^2$, and prime $\Tcal.p > N$. Then
+  \[
+    h_{\mathrm{aff}}\bigl(\mu(x)\bigr) \;<\; \frac{H}{Y^2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The proof of Part~(1) combines four cleanly separated engines inside \code{src/New/WittVanishing/}:
+\begin{itemize}
+  \item \emph{Stage~A (Gluing, \code{src/New/WittVanishing/Gluing/Pullback.lean:209}):} Using strong approximation, choose a single natural number $t$ prime to all denominators and integers $N_f$ with $t^c = \sum_f N_f$ clearing each chart's coordinates. Merging all chart families into a single \code{GluedSystem} with coordinate variable $u$ (value $t$), multiplier $u^{E c}$ ($E = Y^4$, $c = Y^{16}$), and weight bound $E c - 1$ converts the place-averaged multiplier surplus $H/Y^2$ into one saved power of $t$. The ultrametric inequality transfers pole clearing from any family of $\Acal$ to the glued chart (\code{clearsPoles\_gluedSystem\_of\_clearsPoles}, \code{src/New/WittVanishing/Gluing/Pullback.lean:209}).
+  \item \emph{Stage~B (Ideals and Rounds, \code{src/New/WittVanishing/OneDenominator/Main.lean:66}, \code{src/New/WittVanishing/OneDenominator/Rounds.lean}):} For ordinary polynomials, $t^k G(y) = P(y)$ with $\house(P(y)) < t^k$ ends the proof immediately. For mod-$p$ Witt polynomials (which have no evaluation over $F$), the valuative criterion makes a multiple of each pole-cleared numerator integral over the ideal of system relations and earlier rounds; induction on rounds propagates uniform smallness (\code{IsNegligible}) from two base graphs having small integer interpolants (\code{hasVanishing\_of\_smallInterpolants}, \code{src/New/WittVanishing/OneDenominator/Main.lean:66}).
+  \item \emph{Stage~C (Jet Duality, \code{src/New/WittVanishing/JetDuality/Main.lean:115}):} Because polynomials over $\Fpbar$ have no height, one dualizes to annihilating subspaces. For uniform residues $X, V$ modulo $p^m$ and $w \in \ZZ_p$, the mod-$p$ digit filtrations of $X + w V$ and $V$ (from Pillar~5's spectral measure weighted by $\mathrm{band}$) cut out subspaces imitating derivatives $\partial^i \delta_w / i!$ of Dirac masses, sorted by order and annihilated degree (\code{exists\_jetDuality}, \code{src/New/WittVanishing/JetDuality/Main.lean:115--120}). A filtration annihilating $G$ while nearly containing the Dirac mass at $z$ forces $G(z) = 0$.
+  \item \emph{Stage~D (Filtration Liouville, \code{src/New/WittVanishing/FiltrationLiouville/Main.lean:212}):} Over $F$, Pillar~6(a)'s height submodularity (\code{lipschitzHeight\_inf\_add\_sup\_le}) and Pillar~6(b)'s fraction height bound (\code{residualHeight\_linePoint\_le}) combine into \code{liouville\_inequality\_filtration} (\code{src/New/WittVanishing/FiltrationLiouville/Main.lean:212--271}): cutting the Dirac-mass filtration $T$ at a point $w/t_0^j$ first by $Y$ and then by $K$ yields
+  \[
+    s\bigl(\mathrm{relVal}(T,K) - \mathrm{relVal}(T,Y)\bigr) \;\le\; 3\gamma' r\,\nu(t_0)\,\mathrm{relVal}(T,Y) + 15\varepsilon
+  \]
+  whenever $s \le g\,\nu(w) - \gamma r\,\nu(t_0)$. Thus $w^g \gg t_0^{r\gamma}$ forces $K$ to nearly contain $T$, supplying the annihilating filtration required by Stage~C.
+\end{itemize}
+Part~(2) (\code{src/New/WittVanishing/Main.lean:237--272}) is a crisp $35$-line contradiction: if $h_{\mathrm{aff}}(\mu(x)) \ge H/Y^2$, adjoin one coordinate-free chart family $\rho$ with multipliers $\{1\} \cup \{\mu_c\}$ (having surplus $\ge H/Y^2$ by \code{exists\_absLogHeight\_eq\_placeAverage}, \code{src/New/WittVanishing/Main.lean:212}); Part~(1) yields a vanishing chain $\Tcal$ on which $\rho$ clears the constant $G = 1$ on $T_s$, forcing the contradiction $\Tcal.\pi(1) = 0$.
+
+\section{Pillar~8: Slope-One Assembly, Explicit Constant Tracking, and \texorpdfstring{\code{Theorems.Abc}}{Theorems.Abc}}
+\label{sec:pillar8}
+
+Pillar~8 (\code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean}, \code{WittVanishingOnLine.lean}, \code{SlopeOne.lean}, \code{Rational.lean}, and \code{src/Theorems/Abc.lean}; adding only $17$ files beyond Pillar~7 to reach the full $597$-file cone) converts the Witt vanishing theorem into the explicit number-field and rational \emph{abc} inequalities.
+Every single integer constant in $K = \exp(2^{2^{12n+89}})$ emerges transparently here.
+
+\subsection{Auxiliary Witt-Jet Polynomials Imitating \texorpdfstring{$(dx)^D x^j$}{(dx)^D x^j}}
+\label{subsec:p8-aux}
+
+In Mason's function-field proof~\cite{mason1984}, the differential $dx$ vanishes to order $k-1$ where $x$ or $x-1$ vanishes to order $k$, and has a pole of order $k+1$ where $x$ has a pole of order $k$.
+Over a field $K$ of characteristic $p$, a \emph{jet polynomial} lies in $K[x_0, x_1, \dots, x_m]$, where coordinate $x_j$ of a Witt vector $x$ has weight $p^j$ and degree equals weight divided by $p^m$.
+Under a local chart substitution $x = c + u^k w$ ($c \in \{0, 1\}$, $0 < |k| < p$), a classical differential form $f(x)(dx)^D$ with $\deg(f) \le j$ requires the clearing denominator $u^a$, where $a = D(1 - k)$ for $k > 0$ and $a = D(1 + |k|) + j|k|$ for $k < 0$.
+
+For $m = 1$, $(x^2 - x)_1$ only gives $M/D = 2$, which would yield slope~$2$ on the radical rather than slope~$1 + \varepsilon$.
+To drive $M/D \to 1$, \code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean} takes $m = 2^l$ Witt coordinates and executes a Gibbs-weighted monomial count (\code{mul\_meanDeficit\_add\_lt}, \code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean:53--82}).
+Set $A = p^m$, $B = 512 A$, $\beta = (\log 2)/B$, and $g = (l+3)B = D p^m$ with $D = 512(l+3)$.
+Sampling a monomial in $x_1, \dots, x_m$ where $x_j$ has level $j p^j$ with probability proportional to $2^{-\mathrm{level}/B}$ defines the convex mean deficit $E(t) = \mathbb{E}[(t - U)_+]$, counting monomials of weight below $t$.
+The exact arithmetic proof in \code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean:62--82} verifies:
+\begin{itemize}
+  \item Lower tail at $c = l B + 510 A = g - 1026 A$: $E(c) \le \frac{17}{32}(2 B) = 544 A$.
+  \item Convexity at midpoint $g + 256 A + 1 \le \frac{1}{2}(c + c')$ with $c' = g + 1540 A$: $2 E(g + 256 A + 1) \le E(c') + E(c)$.
+  \item Upper tail for poles at each centre: $4 B \cdot \mathrm{tailBound}(m, \beta, g) \le 4 B / 2^3 = 256 A$.
+  \item Steep slope above $c' \ge (l+6)B$: over the next $64 \cdot 17 A = 1088 A \le 1100 A$ (reaching $g + 2640 A$), $E$ gains at least $(2^6 - 1)(17 A) = 1071 A > 544 A + 2(256 A) = 1056 A$.
+\end{itemize}
+Hence unknowns $E(g + 2640 A)$ strictly outnumber linear conditions at both centres $c \in \{0, 1\}$.
+Adding a margin of $256$ gives $2640 + 256 = 2896 < 2900$, establishing \code{exists\_isAuxiliary\_two\_pow} (\code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean:92--105}): for every prime $p > r = 512(l+3)$, there exists a nonzero jet polynomial $P \in K[x_0, \dots, x_{2^l}]$ of degree $\le D + 2900$ whose translates $P(c + x)$ ($c \in \{0,1\}$) satisfy the exact pole bounds of $(dx)^D x^{2900}$ (\code{exists\_imitatesDifferential}, \code{src/New/Vojta/Abc/SlopeOne.lean:65--107}).
+
+\subsection{Jet Elimination and the Common Inequality on \texorpdfstring{$\PP^1$}{P1}}
+\label{subsec:p8-line}
+
+The structure \code{FormBounds} (\code{src/New/Vojta/Abc/WittVanishingOnLine.lean:60--69}, in namespace \code{Abc}) bundles parameters $(m, D, j, r, e)$ with common bound $X = 64(r + m e + D + j)$ (\code{src/New/Vojta/Abc/WittVanishingOnLine.lean:78}), polynomial size bound $Y = X^{2m+7}$ (line~166), and atlas width bound $a = 160 r e$ (line~172).
+Given $x \in F \setminus \{0, 1\}$ with height $h = h_1(x)$ and logarithmic radical $\mathrm{rad}(x)$, one equips $\PP^1$ with an atlas of charts $x = c + U^k(a + b)$ ($|k| \le r$) and multipliers $U^{X^2 \nu + X}$.
+The common engine \code{FormBounds.mul\_absLogHeight}$_1$\code{\_lt\_mul\_logRadical\_add} (\code{src/New/Vojta/Abc/WittVanishingOnLine.lean:637--690}) argues by contradiction in four tight steps:
+\begin{enumerate}
+  \item \emph{Cauchy estimate (\code{clearsPoles}, \code{src/New/Vojta/Abc/WittVanishingOnLine.lean:444--491}):} Raise the auxiliary polynomial $P$ to the power $Q = P^{X^2}$. On a Witt disc of radius $e^{-\eta}$ around $x$, Cauchy's estimate shows that the atlas multipliers $U^{X^2 \nu + X}$ clear the poles of all low Taylor coefficients (weight $\le p^m$) of $Q(x + \cdot)$ in degree $Y^2$.
+  \item \emph{Surplus from failure (\code{hasLargeMultipliers}, lines~593--628):} If $(D - j)h \ge D(\mathrm{rad} + \bar{\delta} + 96 h/r)$, the place-averaged denominator order is at most $-2h/r$, giving the multipliers a surplus of $g = 64 h$.
+  \item \emph{Jet elimination (\code{WittJet.jet\_elimination}, \code{src/New/WittVanishing/JetElimination/Main.lean:410}; \code{coeff\_zero\_le\_one}, \code{src/New/Vojta/Abc/WittVanishingOnLine.lean:506--550}):} On any vanishing chain $\Tcal$ of length $s = 2$ at $p > Y^2$, the low Taylor coefficients of $Q$ decay to order $Y^2$ on $T_1$. Because Witt carries mix coordinates (e.g., $(x+\eta)_1$ contains $-x_0^{p-1}\eta_0$), eliminating $x_1, \dots, x_m$ produces a nonzero univariate polynomial $G(x_0)$ of degree $\kappa < Y^2$ (\code{eliminationDegree\_lt}, line~213) satisfying $\log v(G(x_0)) \le (\kappa - Y^2)h \le -h$, forcing $v((x)_0) \le 1$ at every valuation $V \in T_1$.
+  \item \emph{Pole-free contradiction (\code{mul\_absLogHeight}$_1$\code{\_lt}, lines~559--584):} Since $x_0$ has no pole on $T_1$, neither does $\mu = x^X$. Applying Theorem~\ref{thm:witt-vanishing}(2) (\code{Atlas.affineAbsLogHeight\_lt}) to $\mu$ yields $X h < g = 64 h$, contradicting $X \ge 64$ (line~158).
+\end{enumerate}
+
+\subsection{Exact Parameter Propagation to \texorpdfstring{$K = \exp(2^{2^{12n+89}})$}{K = exp(2^(2^(12n+89)))}}
+\label{subsec:p8-constants}
+
+Table~\ref{tab:constants} traces every single numerical step from \code{SlopeOne.formBounds} to \code{Theorems.abc\_explicit}.
+All inequalities in Table~\ref{tab:constants} are verified symbolically and in exact arithmetic by our companion script \code{verify\_abc\_paper\_numbers.py}.
+
+\begin{table}[t]
+\centering
+\caption{End-to-end parameter and constant propagation from \code{FormBounds} through \code{SlopeOne} to \code{Theorems.abc\_explicit} ($K = \exp(2^{2^{12n+89}})$). Every row is anchored to its exact Lean declaration.}
+\label{tab:constants}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.9cm}L{5.6cm}Y@{}}
+\toprule
+Stage & Exact Formula / Bound & Lean Source Anchor \\
+\midrule
+Aux.\ poly.\ count & $A = p^m$, $B = 512A$, $m = 2^l$, $D = 512(l+3)$, $2640 + 256 = 2896 < 2900 = M - D$ & \code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean:53,92} \\
+\addlinespace[2pt]
+Slope-one \code{FormBounds} & $m = 2^l$, $D = r = 512(l+3)$, $j = 2900$, $e = 1$; requires $l \ge 9$ ($r \ge 6144 > 2900$) & \code{src/New/Vojta/Abc/SlopeOne.lean:49,109} \\
+\addlinespace[2pt]
+Common bound $X$ & $X = 64(r + m e + D + j) \le 2^{l+18}$; $Y = X^{2m+7}$; width $a = 160 r e$ & \code{WittVanishingOnLine.lean:78,166,172}; \code{SlopeOne.lean:154} \\
+\addlinespace[2pt]
+Vanishing threshold & $\mathrm{threshold}(F) = Y^{2^{35}\cdot 25 \cdot 160 r e (m+1)} (1+\log d)^{2^{21}(m+1)} \le 2^{2^E}(1+\log d)^{2^S}$ with $E = 2(l+q)+71$, $S = l+22$ for $l+3 \le 47(q+1)$ & \code{WittVanishingOnLine.lean:288,301}; \code{SlopeOne.lean:147--165} \\
+\addlinespace[2pt]
+Slope-one excess & $(r - 2900)h < r(\mathrm{rad} + \bar{\delta} + 96 h/r)$ and $\bar{\delta} \le h/r \Rightarrow r(h - \mathrm{rad}) < 2997 h \le 3000 h$ & \code{src/New/Vojta/Abc/SlopeOne.lean:116--140} \\
+\addlinespace[2pt]
+Choice of $(l, q)$ for $\varepsilon = \frac{1}{t+1}$ & $q = \lfloor(t+2)/8\rfloor$, $l = 6t + 9 - q \ge 9$; checks $3000(t+2) \le 512(l+3)$ (since $\frac{3000}{512} = \frac{375}{64} < \frac{376}{64}$) & \code{src/New/Vojta/Abc/SlopeOne.lean:181--183} \\
+\addlinespace[2pt]
+Closed exponents & Discr.\ factor $512(l+3)(2^l+1)^2 \le 2^{3l+13} \le 2^{18t+40}$; $2(l+q)+71 = 12t + 89$; $l + 22 \le 6t + 31$ & \code{src/New/Vojta/Abc/SlopeOne.lean:184--195} \\
+\addlinespace[2pt]
+Specialization to $\QQ$ & $d = 1$, $\mathrm{rootDiscr}\,\QQ = 1$, $x = a/c \Rightarrow \log c \le (1 + \frac{1}{n+1})\log\rad(abc) + 2^{2^{12n+89}}$ & \code{src/New/Vojta/Abc/Rational.lean:20--59} \\
+\addlinespace[2pt]
+Headline theorems & \code{abc}, \code{abc\_explicit} ($K = \exp(2^{2^{12n+89}})$), \code{abc\_finite}, \code{abc\_int} & \code{src/Theorems/Abc.lean:18,31,38,66} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Uniform Number-Field and Rational \emph{abc} Inequalities]
+\label{thm:abc-final}
+The closing modules \code{SlopeOne.lean} and \code{Theorems/Abc.lean} establish three explicit inequalities:
+\begin{enumerate}
+  \item \textbf{Uniform number-field \emph{abc}} (\code{abc\_inequality\_slope\_one}, \code{src/New/Vojta/Abc/SlopeOne.lean:174--178}). For every $t \in \NN$, every number field $F$ of degree $d = [F:\QQ]$ and root discriminant $\mathrm{rootDiscr}\,F = |D_F|^{1/d}$, and every $x \in F \setminus \{0, 1\}$,
+  \[
+    h_1(x) \;\le\; \Bigl(1 + \frac{1}{t+1}\Bigr)\,\mathrm{rad}(x)
+      + 2^{18t+40}\log(\mathrm{rootDiscr}\,F)
+      + 2^{2^{12t+89}}\bigl(1 + \log d\bigr)^{2^{6t+31}}.
+  \]
+  \item \textbf{(\code{abc\_explicit}, \code{src/Theorems/Abc.lean:31--34})} For every $n \in \NN$ and all coprime positive integers $a, b, c \in \NN$ with $a + b = c$,
+  \[
+    c \;\le\; \exp\bigl(2^{2^{12n+89}}\bigr)\cdot \rad(abc)^{1 + \frac{1}{n+1}}.
+  \]
+  \item \textbf{(\code{abc}, \code{abc\_finite}, \code{abc\_int}, \code{src/Theorems/Abc.lean:18--88})} For every $\varepsilon > 0$, choosing $n \in \NN$ with $1/(n+1) < \varepsilon$ establishes the classical Masser--Oesterl\'e conjecture~\cite{masser1985,oesterle1988} with explicit constant $K = \exp(2^{2^{12n+89}})$, its finiteness formulation for triples with $c > \rad(abc)^{1+\varepsilon}$, and the signed integer version $\max(|a|, |b|, |c|) \le K \rad(abc)^{1+\varepsilon}$ for nonzero coprime $a, b, c \in \ZZ$ with $a + b = c$.
+\end{enumerate}
+\end{theorem}
+
+Note the honest remark in \code{src/Theorems/Abc.lean:30}: the sharper polynomial-in-$\varepsilon^{-1}$ bounds conjectured by Baker are neither proved nor claimed here.
+Even at $n = 0$ ($\varepsilon = 1$), the explicit constant equals $K = \exp(2^{2^{89}})$ (a double exponential whose inner exponent $2^{89} \approx 6.19 \times 10^{26}$ arises directly from $2(l+q)+71 = 2 \cdot 9 + 71 = 89$).
+Its scientific value lies in total effectivity and complete mechanical auditability of every exponent along the eight-pillar chain.
+
+\section{Unified Architectural Bridge: Step~7 (\texorpdfstring{\code{CastelnuovoSeveri}}{CastelnuovoSeveri}) to \texorpdfstring{\code{Theorems.Riemann}}{Theorems.Riemann}}
+\label{sec:step7-bridge}
+
+One of the most striking structural revelations of our transitive import-DAG analysis is that the December~2026 Lean~4 proof of the Riemann hypothesis (\code{src/Theorems/Riemann.lean}) is \emph{not} a separate proof bolted onto the repository, nor is it a port of the November~2026 \code{grh-lean} automorphic archive~\cite{schiller2026,aksoy2026corgk}.
+Instead, it grows directly out of the exact same first six pillars (\code{New.Foundations}, \code{New.Seed}, \code{New.Model.Geodesic}, \code{New.Model.Gaussian}, \code{New.Model.Adelic}, \code{New.ModP}, and \code{New.Lift.FullNorm}) that power \code{Theorems.Abc}.
+
+\subsection{Exact DAG Overlap and Bifurcation Anatomy}
+\label{subsec:bridge-dag}
+
+Direct breadth-first traversal of \code{lsernau/abc-lean} (commit \code{6b1a33c1a329}) yields an exact decomposition of the two cones (\code{riemann\_step7\_delta.json}):
+\begin{itemize}
+  \item \textbf{Shared Core ($\code{Theorems.Abc} \cap \code{Theorems.Riemann}$):} exactly $490$ source files ($88{,}881$ canonical non-empty LOC), constituting $90.41\%$ of \code{Theorems.Riemann}'s $542$ files and $82.08\%$ of \code{Theorems.Abc}'s $597$ files. Within \code{src/New/}, the intersection contains all $33$ files of \code{New.Seed}, $31$ of $33$ files of \code{New.Foundations}, $59$ of $61$ files of \code{New.Model}, $47$ of $48$ files of \code{New.ModP}, and all $33$ \code{Abc}-used files of \code{New.Lift} (totaling $203$ shared \code{New} files, $277$ shared \code{Lib} files, and the same $10$ internal \code{Definitions} files).
+  \item \textbf{Diophantine Branch ($\code{Theorems.Abc} \setminus \code{Theorems.Riemann}$):} $107$ files ($22{,}876$ non-empty LOC), consisting of Step~6(b) and Pillar~7 (\code{New.WittVanishing}, $58$ files), Pillar~8 (\code{New.Vojta}, $12$ files), \code{Theorems.Abc} ($1$ file), plus $36$ supporting files ($31$ in \code{Lib}, $2$ in \code{New.Foundations}, $2$ in \code{New.Model}, $1$ in \code{New.ModP}).
+  \item \textbf{Zeta / RH Branch ($\code{Theorems.Riemann} \setminus \code{Theorems.Abc}$):} only $52$ files ($12{,}389$ non-empty LOC): $38$ files in \code{New.Zeta}, $2$ shear/curve lift files (\code{New.Lift.FullNorm.Curve}, \code{New.Lift.FullNorm.Shear}), $1$ HN perturbation file (\code{New.ModP.ParabolicBundle.HNFiltration.Perturbation}), $9$ analytic/representation helpers in \code{Lib}, and $2$ theorem files (\code{Theorems.Bridge.CyclotomicZeta}, \code{Theorems.Riemann}).
+\end{itemize}
+Table~\ref{tab:bridge-compare} contrasts the two branches side by side alongside the earlier November~2026 \code{grh-lean} proof architecture.
+
+\begin{table}[t]
+\centering
+\caption{Structural comparison between the two branches of \code{lsernau/abc-lean} (December~2026) and the distinct November~2026 \code{grh-lean} automorphic proof architecture~\cite{aksoy2026corgk}.}
+\label{tab:bridge-compare}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}L{4.0cm}L{4.0cm}Y@{}}
+\toprule
+Dimension & \code{Theorems.Abc} (Dec~2026) & \code{Theorems.Riemann} (Dec~2026) & \code{grh-lean} / \code{CorGK} (Nov~2026) \\
+\midrule
+Shared Engine & Pillars~1--6a ($490$ files) & Exact same $490$ files ($90.41\%$) & Independent codebase (no \code{AdelicModel}) \\
+Branch Mechanism & Step~6(b) + Step~8 Witt Vanishing ($+107$ files) & Step~7 Castelnuovo--Severi for Primes ($+52$ files) & $\mathrm{U}(3)$ lifting, $\mathrm{GSp}_4$ $\mathrm{Sha}$-tangent, Selmer bounds \\
+Classical Analogy & Mason--Stothers via $dx$ and product formula & Weil's $D\cdot D \le 2 d_1 d_2$ + Bombieri--Landau & Automorphic Galois cohomology \\
+Statement Types & Pure Mathlib (\code{radical}, \code{Coprime}, \code{exp}) & Pure Mathlib (\code{\_root\_.RiemannHypothesis}) & Mathlib \code{DirichletCharacter.LFunction} \\
+Total Cone Size & $597$ files ($111{,}757$ LOC) & $542$ files ($101{,}270$ LOC) & Multi-thousand-file archive \\
+Local Verification & Tier~1: 6/6 checkers PASS ($573.37$~s) & Tier~1: 6/6 checkers PASS ($678.91$~s) & \code{CorGK} cone extracted~\cite{aksoy2026corgk} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Step~7: Weil's Castelnuovo--Severi Inequality for Primes}
+\label{subsec:bridge-cs}
+
+In Weil's proof of the Riemann hypothesis for a smooth projective curve $C / \FF_q$~\cite{weil1948}, the Hodge index theorem on $C \times C$ yields the Castelnuovo--Severi inequality $D \cdot D \le 2 d_1 d_2$, bounding the trace of Frobenius on $H^1$.
+Inside \code{src/New/Zeta/CastelnuovoSeveri.lean}, the filtration cone $X = \code{FiltrationCone}\ L$ over a Galois number field $L \ni \sqrt{-1}$ with group $G = \mathrm{Gal}(L/\QQ)$ plays the role of divisor classes on $C \times C$.
+Let $\Lambda_\sigma(m)$ denote the Frobenius-weighted von Mangoldt function (\code{frobeniusVonMangoldt}): $\sum \log N\pfrak$ over primes $\pfrak$ for which $m$ is a power of the residue characteristic $p$ and $\sigma$ acts as $y \mapsto y^m$ modulo $\pfrak$.
+Fix a window ratio $q \ge 2$, let $\varphi$ be the trapezoid average of indicators of $(l, q l]$ over $1/2 \le 1/l < 1$, and for scales $s_i = e^{i x}$ ($0 \le i < N$, $x \ge \log(2q)$) and amplitudes $h_i > 0$, assign $h_i\,\varphi(\mu / s_i)$ to elements $\tau_i \in G$ (packaged as a \code{Ladder} $T$), writing $f_\tau$ for the sum at $\tau$ and $f = \sum_\tau f_\tau$.
+
+\begin{theorem}[Castelnuovo--Severi Inequality for Primes]
+\label{thm:cs-primes}
+In \code{exists\_castelnuovoSeveri} (\code{src/New/Zeta/CastelnuovoSeveri.lean:111--115}), let $L \ni \sqrt{-1}$ be a Galois number field over $\QQ$.
+There exist $q \ge 2$, an integer cutoff $Q \ge (2q)^2$, and a constant $C > 0$ such that for every $N \in \NN$, every ladder $T : \code{Ladder}\ \mathrm{Gal}(L/\QQ)\ N\ q$, and every positive vector $h : \mathrm{Fin}\ N \to \RR_{>0}$, restricting to prime powers $m$ built from primes $p > Q$ (\code{LSeries.roughPart Q}),
+\[
+  \sum_{\sigma, \tau \in G} \sum_{m} \Lambda_\sigma(m) \int f_\tau(m\mu)\, f_{\sigma\tau}(\mu)\, d\mu
+  \;\le\;
+  \Bigl(\int f(\mu)\, d\mu\Bigr)\Bigl(\int f(\mu)\,\frac{d\mu}{\mu}\Bigr)
+  + C \sum_{i=0}^{N-1} s_i h_i^2\bigl((i+1)x + \log N\bigr).
+\]
+\end{theorem}
+
+How do Pillars~4 and~6(a) produce this inequality?
+The argument pits a height upper bound against a height lower bound on digit points $y_i = \zeta_{a_i} V \in X$ of a carefully chosen random vector $V = U + Q^r W$ over $\Ocal_L$ of house $\le e^z$ (\code{CastelnuovoSeveri.lean:25--55}):
+\begin{enumerate}
+  \item \emph{Upper bound (\code{HeightUpperBound/Main.lean}):} Pillar~6(a)'s pencil law on $\PP^1$ and tree-clipping estimates yield $\sum_i H(y_i) \le z \int f(\mu)\, d\mu$ plus error terms, mirroring $\log |\tau v| \le z$.
+  \item \emph{Lower bound via local gains (\code{HeightLowerBound/Main.lean}, \code{LocalGain.lean}):} Because $H \ge 0$ (from Pillar~4's \code{bddAbove\_boxDeg}) and $H$ is subadditive even after moving prime lattices (from Pillar~4's \code{slope\_inequality} and Pillar~6(a)'s \code{lipschitzHeight\_coneAdd\_le}), adding a zero-height point kills the sum and bounds $\sum_i H(y_i)$ from below by $\sum_\pfrak (\log N\pfrak / d)$ times local gains.
+  \item \emph{Frobenius coincidences (\code{FixedPrime/Main.lean}):} At a prime $\pfrak \mid p > Q$ with Frobenius element $c$, digit weights at $(\tau, p\mu)$ and $(c\tau, \mu)$ are orthogonal over $L$ in characteristic zero, yet coincide after reduction modulo $\pfrak$! Moving the lattice at $\pfrak$ along a test point converts these coincidences into local gains at least $\sum \int f_\tau(p^j \mu) f_{c^j \tau}(\mu)\, d\mu$.
+  \item \emph{Canceling the noise scale $r$:} Choosing $U$ uniform modulo $Q^r$ and separately modulo each prime power up to $Q^{r/2}$ gives $z \approx r\log Q + d^{-1}\int f\, d\mu/\mu$, while the primes dividing $Q$ contribute $r\log Q \int f\, d\mu$ to the lower bound. Comparing upper and lower bounds cancels $r\log Q \int f\, d\mu$ cleanly, leaving Theorem~\ref{thm:cs-primes}.
+\end{enumerate}
+
+\subsection{From Castelnuovo--Severi to Dedekind, Dirichlet, and Riemann Zeta Functions}
+\label{subsec:bridge-rh}
+
+Once \code{exists\_castelnuovoSeveri} is proved ($533$ cumulative files), reaching the full Extended, Generalized, and classical Riemann hypotheses takes only \textbf{nine additional files} ($1{,}545$ non-empty LOC)!
+First, $+7$ files ($1{,}347$ LOC) pass from \code{CastelnuovoSeveri} to \code{NumberField.riemannHypothesis} (\code{src/New/Zeta/RiemannHypothesis/Main.lean:35--39}):
+\begin{itemize}
+  \item The reduction lemmas \code{exists\_hasLadderBound} and \code{HasLadderBound.hasOneSidedPrimeBound} (\code{src/New/Zeta/RiemannHypothesis/ErrorTerms.lean:62,129}) package Theorem~\ref{thm:cs-primes} into a one-sided upper bound $e_\sigma(u) \le C u$ on the $e^{-u/2}$-normalized smoothed Frobenius prime-power counting error for all $\sigma \in \mathrm{Gal}(L/\QQ)$ and $u > 0$.
+  \item Following Bombieri's principle that one-sided upper bounds suffice~\cite{bombieri1974}, \code{Lib.LFunction.Artin.OneSidedBound} bounds $|e_\sigma(u)| \le 2 C u - e_\sigma(u)$, applies Landau's lemma~\cite{landau1905} to force convergence of the Laplace transform of $e^{u/2} e_\sigma(u)$ for $\operatorname{Re}(s) > 1/2$, averages against the permutation character of $\mathrm{Gal}(L/K)$ to obtain the logarithmic derivative $-\widehat{w}\, f'/f$ of $f(s) = (s-1)\zeta_K(s)$ (holomorphic by Hecke~\cite{hecke1917}), invokes Mertens's nonvanishing on $\operatorname{Re}(s) \ge 1$, and reflects across $\operatorname{Re}(s) = 1/2$ via the functional equation.
+\end{itemize}
+Finally, just $+2$ files ($198$ LOC), namely \code{src/Theorems/Bridge/CyclotomicZeta.lean:134} (\code{re\_eq\_half\_of\_LFunction\_eq\_zero}) and \code{src/Theorems/Riemann.lean:21,32,39,57}, factor Dirichlet $L$-functions out of cyclotomic Dedekind zeta functions and instantiate the modulus-$1$ character to prove Mathlib's verbatim \code{\_root\_.RiemannHypothesis}~\cite{riemann1859}.
+Alongside that headline statement, \code{Theorems.Riemann} certifies the Generalized Riemann Hypothesis (\cmd{generalized\allowbreak Riemann\allowbreak Hypothesis}), the Extended Riemann Hypothesis (\cmd{extended\allowbreak Riemann\allowbreak Hypothesis} and its entire form \cmd{extended\allowbreak Riemann\allowbreak Hypothesis\_entire}), and analytic continuation of Dedekind zeta functions (\code{exists\_continuation\_dedekindZeta}).
+Thus a single non-constructive engine (\code{AdelicModel} + \code{FiltrationCone}) unifies both \emph{abc} and the Riemann hypothesis under one Lean~4 roof, sharing $490$ files and diverging only at the final geometric step: Witt vanishing on $\PP^1$ versus Castelnuovo--Severi on prime ladders.
+Beyond static DAG slicing, we extracted the complete $542$-file \code{Theorems.Riemann} cone, compiled it locally from scratch, checked exact definitional identity against Mathlib's \code{\_root\_.RiemannHypothesis}, and replayed all $116{,}911$ exported declaration records across the same six independent checkers (Section~\ref{subsec:verif-ledger}).
+
+\section{Verification Ledger, Statement Audit, Threat Model, and Limitations}
+\label{sec:verification}
+
+\subsection{Independent Dual-Cone Extraction, Builds, and Six-Checker Certification}
+\label{subsec:verif-ledger}
+
+Using deterministic comment-, string-, and guillemet-aware BFS slicing on our read-only clone of \code{lsernau/abc-lean} (verified at Git HEAD \cmd{6b1a33c1a329\allowbreak 33e35fb9584b\allowbreak 09ac00f74f4e\allowbreak ea16} with empty \cmd{git status} before and after both extractions, $0$ bytes mutated), we extracted two standalone packages pinned to \code{leanprover/lean4:v4.36.0} and Mathlib \code{fc4f59e577fe}, each preserving verbatim \code{LICENSE}, \code{NOTICE}, \code{ATTRIBUTION.md}, \code{lean-toolchain}, and \code{lake-manifest.json}:
+\begin{enumerate}
+  \item \textbf{\code{cone\_theorems\_abc} ($597$ files):} all transitive modules of \code{Theorems.Abc} ($111{,}757$ canonical non-empty LOC; $106{,}262$ non-comment LOC; $130{,}663$ physical lines; PBOM BFS eccentricity~$37$, DAG longest path $75$ edges across $76$ modules; \code{SHA256SUMS.txt} $612/612$ verified), together with \code{AuditCheck.lean} printing axioms for \code{Theorems.abc}, \code{Theorems.abc\_explicit}, \code{Theorems.abc\_finite}, and \code{Theorems.abc\_int}. Building \code{lake build Theorems.Abc AuditCheck} (\code{LEAN\_NUM\_THREADS=10}, $19{,}446$ jobs) succeeded in $395.42$~s (peak RSS $7{,}556.03$~MiB; pinning the exact Mathlib commit SHA \code{fc4f59e577fe} while keeping the upstream \code{lake-manifest.json} tag \code{inputRev = "v4.36.0"} verbatim yields only a benign Lake manifest-revision notice).
+  \item \textbf{\code{cone\_theorems\_riemann} ($542$ files = $490$ shared + $52$ RH-only):} all transitive modules of \code{Theorems.Riemann} ($-78.41\%$ of \code{abc-lean}; $101{,}270$ canonical non-empty LOC; $96{,}219$ non-comment LOC; $118{,}406$ physical lines; PBOM BFS eccentricity~$28$, DAG longest path $70$ edges across $71$ modules; \code{SHA256SUMS.txt} $555/555$ verified), together with \code{AuditCheck.lean} verifying both the definitional identity \code{example : \_root\_.RiemannHypothesis := @Theorems.riemannHypothesis} and \cmd{\#print axioms} across all five headline declarations (\code{Theorems.riemannHypothesis}, \code{generalizedRiemannHypothesis}, \code{extendedRiemannHypothesis}, \code{extendedRiemannHypothesis\_entire}, and \code{exists\_continuation\_dedekindZeta}). Building \code{lake build Theorems.Riemann AuditCheck} (\code{LEAN\_NUM\_THREADS=16}, $19{,}336$ jobs) succeeded in $312.42$~s (peak RSS $7{,}552.22$~MiB, $0$ warnings).
+\end{enumerate}
+
+All local builds and multi-checker replays executed on a single workstation equipped with an Intel Core Ultra~9~275HX ($24$ logical CPUs), $62$~GiB RAM, \cmd{linux-x86\_64}, and $0$~MiB GPU VRAM.
+We separate deterministic structural invariants (cone file counts, LOC, axioms, declaration counts, SHA-256 digests, and $0/12$ anti-cheat hits) from hardware-dependent wall-clock measurements (build, export, and per-checker replay timings).
+Table~\ref{tab:multichecker} reports the complete twelve-run (six-per-cone), three-family multi-checker audit and PBOM~v1.1.0~\cite{aksoy2026pbom} seals for both Tier~1 packages.
+
+\begin{table}[t]
+\centering
+\caption{Independent dual-cone, six-run, three-family multi-checker verification ledger for the standalone \code{cone\_theorems\_abc} ($597$ files) and \code{cone\_theorems\_riemann} ($542$ files) packages (\code{leanprover/lean4:v4.36.0}, Intel Core Ultra~9~275HX, $24$ logical CPUs, $62$~GiB RAM, $0$~MiB GPU VRAM). Builds: \code{Theorems.Abc} ($19{,}446$ jobs, $395.42$~s, $7{,}556.03$~MiB RSS); \code{Theorems.Riemann} ($19{,}336$ jobs, $312.42$~s, $7{,}552.22$~MiB RSS, $0$ warnings). Exports: \code{abc\_complete.ndjson} ($1{,}094.15$~MiB, $1{,}147{,}301{,}473$~B, $21{,}096{,}505$ lines, $106{,}672$ records, $34.75$~s, SHA-256 \code{2bcf4e45a2914e57}) and \code{riemann\_complete.ndjson} ($1{,}197.92$~MiB, $1{,}256{,}113{,}999$~B, $23{,}040{,}813$ lines, $116{,}911$ records, $39.37$~s, SHA-256 \code{bc09d2390c4854ef}). All certified declarations depend strictly on \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.}
+\label{tab:multichecker}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Y l r r r r L{1.85cm}@{}}
+\toprule
+ & & \multicolumn{2}{c}{\code{Theorems.Abc} ($597$)} & \multicolumn{2}{c}{\code{Theorems.Riemann} ($542$)} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Independent Checker & Binary SHA-256 & Time (s) & RSS (MiB) & Time (s) & RSS (MiB) & Verdict \\
+\midrule
+\code{lean4} (\cmd{\#print axioms}) & \code{db7f559d05795e7a} & 2.02 & 7,095.51 & 2.16 & 7,075.82 & PASS (3 ax.) \\
+\code{leanchecker --from-export} & \code{2b2ff08805ace61c} & 170.19 & 1,748.05 & 198.45 & 1,870.04 & PASS \\
+\code{leanchecker-paranoid} & \code{cd9a6ddb5fbf8f64} & 201.91 & 2,001.21 & 236.04 & 2,153.85 & PASS \\
+\code{nanoda\_bin} (Rust)~\cite{bailey2026nanoda} & \code{8241c5e6baa29490} & 103.07 & 1,199.71 & 128.49 & 1,292.73 & PASS \\
+\code{con-leche --verified}~\cite{leanfro2026conron}$^{*}$ & \code{a6380d68b4fb3641} & 35.33 & 1,815.02 & 40.15 & 2,004.38 & PASS$^{*}$ \\
+\code{con-ron --verified}~\cite{leanfro2026conron}$^{*}$ & \code{4e5616d94374cae3} & 60.85 & 3,125.25 & 73.62 & 3,466.69 & PASS$^{*}$ \\
+\midrule
+\textbf{Total (6 runs / 3 families)} & \textbf{6/6 PASS each} & \textbf{573.37} & \textbf{7,095.51}$^{**}$ & \textbf{678.91} & \textbf{7,075.82}$^{**}$ & \textbf{12/12 PASS} \\
+\bottomrule
+\end{tabularx}
+\vspace{3pt}
+\begin{minipage}{\textwidth}
+\scriptsize
+$^{*}$\textbf{Reconciliation of the four built-in \code{quot} records:} \code{lean4export} emits four built-in quotient-type primitives (\code{Quot}, \code{Quot.mk}, \code{Quot.lift}, \code{Quot.ind}) as stream records, whereas \code{con-leche} and \code{con-ron} (\code{--verified --jobs=8}) treat quotient primitives as kernel built-ins and count only non-quotient declarations. Consequently, \code{abc\_complete.ndjson} contains $106{,}672 = 106{,}668 + 4$ records ($106{,}668$ accepted by \code{con-leche}/\code{con-ron}), and \code{riemann\_complete.ndjson} contains $116{,}911 = 116{,}907 + 4$ records ($116{,}907$ accepted). Both verified checkers also model \code{Lean.Syntax} in-process ($30$ generated records outside the file-record count).\\
+$^{**}$Maximum peak resident set size across the six independent checker invocations ($1{,}252.28$~s combined replay time across all $12$ runs).
+\end{minipage}
+\end{table}
+
+\textbf{Exact Declaration Decomposition and Built-In Quotient Reconciliation.}
+Every exported NDJSON stream accounts deterministically for all kernel declarations down to the single record.
+In \code{abc\_complete.ndjson}, the $106{,}672$ records partition into $1{,}525$ inductive types, $19{,}140$ definitions, $85{,}998$ theorems, $3$ standard axioms, $2$ opaque declarations, and $4$ built-in quotient primitives (\code{Quot}, \code{Quot.mk}, \code{Quot.lift}, \code{Quot.ind}):
+$1{,}525 + 19{,}140 + 85{,}998 + 3 + 2 + 4 = 106{,}672$, and removing those $4$ built-in \code{quot} records leaves exactly the $106{,}668$ non-quotient declarations reported as accepted by \code{con-leche} and \code{con-ron}.
+Symmetrically, in \code{riemann\_complete.ndjson}, the $116{,}911$ records partition into $1{,}653$ inductive types, $20{,}730$ definitions, $94{,}519$ theorems, $3$ standard axioms, $2$ opaque declarations, and the same $4$ built-in quotient primitives:
+$1{,}653 + 20{,}730 + 94{,}519 + 3 + 2 + 4 = 116{,}911$, leaving exactly the $116{,}907$ non-quotient declarations accepted by \code{con-leche} and \code{con-ron}.
+For both streams, \code{nanoda\_bin} runs with \code{unpermitted\_axiom\_hard\_error = true}, confirming that no unpermitted axiom appears anywhere in the export.
+
+\textbf{PBOM~v1.1.0 Cryptographic Sealing for Both Cones.}
+In addition to twelve-run kernel replay, our deterministic PBOM~v1.1.0~\cite{aksoy2026pbom} static audit (\code{pbom\_gen.py}) scanned every source file in both cones after comment-, string-, and guillemet-aware sanitization across all $12$ anti-cheat bypass vectors (\cmd{sorry}, \cmd{admit}, custom \cmd{axiom}, \cmd{native\_decide}, \cmd{unsafe}, \cmd{@[implemented\_by]}, \cmd{@[extern]}, \cmd{debug.skipKernelTC}, \cmd{@[csimp]}, \cmd{partial}, \cmd{unsafeCast}, and \cmd{addDeclWithoutChecking}):
+\begin{itemize}
+  \item \textbf{\code{cone\_theorems\_abc} ($597$ files):} $0.60$~s ($186{,}261.7$~LOC/s, $19.73$~MiB peak RSS), $0/12$ anti-cheat hits, \code{CLEAN} semantic non-vacuity screening, manifest SHA-256 prefix \code{9c8be0b3965f8f6f}, \code{SHA256SUMS.txt} $612/612$ OK, and canonical PBOM~v1.1.0 \code{tree\_sha256} digest \cmd{3bbe9addee3458b2\allowbreak 4eba477465259ebf\allowbreak 4f39d6471ffe3173\allowbreak fa829d31acb9dbda}.
+  \item \textbf{\code{cone\_theorems\_riemann} ($542$ files):} $0.60$~s ($168{,}783.3$~LOC/s, $19.85$~MiB peak RSS), $0/12$ anti-cheat hits, \code{CLEAN} semantic non-vacuity screening, Draft~2020-12 JSON-Schema validation with $0$ errors, manifest SHA-256 prefix \code{39f254bdbb236c2f}, \code{SHA256SUMS.txt} $555/555$ OK, and canonical PBOM~v1.1.0 \code{tree\_sha256} digest \cmd{9d022b6619a58a4f\allowbreak e33e3b8cadb7b3a9\allowbreak 7f37bffd8ef674ae\allowbreak f8c6bea4f1c5a989}.
+\end{itemize}
+
+\subsection{Statement-Audit Transparency: Pure Mathlib Statements vs.\ Internal \texorpdfstring{\code{src/Definitions}}{src/Definitions}}
+\label{subsec:statement-audit}
+
+A central concern highlighted by Schiller's dependency audit of the November~2026 archive~\cite{schiller2026} and noted in \code{lsernau/abc-lean/README.md} is the risk of \emph{definition drift} or \emph{semantic vacuity} when theorem statements depend on hand-written definitions outside Mathlib~\cite{mathlib2020}.
+Indeed, across \code{lsernau/abc-lean} as a whole, theorems concerning Shimura varieties, Faltings heights, or varieties of general type rely on custom definitions in \code{src/Definitions/}, whose equivalence with standard textbooks is not machine-checked.
+
+Our dual-cone audit resolves this question completely for both \code{Theorems.Abc} and \code{Theorems.Riemann}:
+\begin{enumerate}
+  \item \textbf{Zero \code{src/Definitions} Types in Headline Statements:} Direct inspection of \code{src/Theorems/Abc.lean:18--88} and its mirror \code{Statements.lean:60--96} confirms that all four theorems (\code{Theorems.abc}, \code{Theorems.abc\_explicit}, \code{Theorems.abc\_finite}, and \code{Theorems.abc\_int}) are formulated using \emph{100\% pure Mathlib definitions}: \code{UniqueFactorizationMonoid.radical}, \code{Nat.Coprime}, \code{IsCoprime}, \code{Real.exp}, \code{Real.rpow}, and \code{Set.Finite}. Not a single custom structure or predicate from \code{src/Definitions/} appears in any of the four statement types. Likewise, in \code{cone\_theorems\_riemann/AuditCheck.lean}, the kernel-checked term \code{example : \_root\_.RiemannHypothesis := @Theorems.riemannHypothesis} proves exact definitional identity between \code{riemannHypothesis} (\code{src/Theorems/Riemann.lean:21}, in namespace \code{Theorems}) and Mathlib's verbatim \code{\_root\_.RiemannHypothesis} ($\forall s \in \CC$, $\operatorname{riemannZeta}(s) = 0 \to (\neg\exists n \in \NN,\, s = -2(n+1)) \to s \neq 1 \to \operatorname{Re}(s) = 1/2$), while \code{generalizedRiemannHypothesis}, \code{extendedRiemannHypothesis}, \code{extendedRiemannHypothesis\_entire}, and \code{exists\_continuation\_dedekindZeta} likewise reference only Mathlib symbols (\code{DirichletCharacter.LFunction}, \code{NumberField.dedekindZeta}, \code{Differentiable}, \code{DifferentiableOn}) and depend solely on \{\code{propext}, \code{Classical.choice}, \code{Quot.sound}\}.
+  \item \textbf{Exact Accounting of the $10$ Internal \code{src/Definitions} Modules:} Why does the transitive import closure of both \code{Theorems.Abc} and \code{Theorems.Riemann} still include the same $10$ files ($443$ non-empty LOC) under \code{src/Definitions/}? Because \code{Abc.SlopeOne} first proves the uniform number-field inequality (Theorem~\ref{thm:abc-final}(1)) using intermediate definitions such as \code{Definitions.NumberField.Place}, \code{Definitions.NumberField.Radical}, \code{Definitions.Size.Polynomial}, and \code{Definitions.Size.Tower}, together with $6$ auxiliary files imported transitively by shared \code{Lib} utilities (\code{Curve.Basic}, \code{NumberField.CMNumbers}, \code{Shimura.LieLattice}, \code{Variety.DisjointCompositum}, \code{Variety.GeneralType}, and \code{Variety.RationalFunction}). Once \code{Abc.Rational} specializes $F = \QQ$ and \code{Theorems.Riemann} specializes to Mathlib's zeta and $L$-function definitions, all custom definitions vanish from the final theorem types. Even if an internal custom definition behaved pathologically, kernel soundness prevents it from creating a false proof of a pure-Mathlib statement.
+\end{enumerate}
+
+\subsection{Threat Model, Claim-Evidence Boundaries, Related Work, and Limitations}
+\label{subsec:threat-model}
+
+Following emerging formal-verification audit norms~\cite{schiller2026,aksoy2026pbom,barker2022fair4rs}, we enforce an explicit \textbf{in-scope vs.\ out-of-scope claim separation} and distinguish \textbf{syntactic vs.\ semantic soundness} across two verification tiers:
+Tier~1 covers both locally compiled, six-checker kernel-certified standalone cones (\code{Theorems.Abc}, $597$ files, PBOM \code{3bbe9addee3458b2}; and \code{Theorems.Riemann}, $542$ files, PBOM \code{9d022b6619a58a4f}; spanning $649$ distinct files and $124{,}146$ unique canonical non-empty LOC in their union) together with their machine-checked pure-Mathlib statement types (in-scope, kernel-verified);
+Tier~2 covers uncompiled further theorems elsewhere in \code{lsernau/abc-lean} (\code{Theorems.Vojta}, \code{Theorems.Mordell}, \code{Theorems.ZilberPink}) and line-by-line human mathematical refereeing of internal intermediate lemmas (out-of-scope for local kernel replay here, and clearly bounded as architectural exposition rather than a hand-verified textbook replacement for every internal lemma).
+We state five concrete boundaries of our claims:
+\begin{enumerate}
+  \item \textbf{Kernel Verification vs.\ Line-by-Line Human Proofreading:} Passing six independent runs across three checker families for each cone ($12/12$ passes across \cmd{lean4}/\cmd{leanchecker}, Rust \cmd{nanoda\_bin}, and formally verified \cmd{con-leche}/\cmd{con-ron}, complementing verified kernels like \code{lean4lean}~\cite{carneiro2024lean4lean}) reduces single-kernel implementation risk to negligible levels. However, as \code{lsernau/abc-lean/README.md} candidly states, no human mathematician has yet verified every internal lemma across the $649$ distinct files ($124{,}146$ unique non-empty lines) by hand. Our eight-pillar and Step~7 exposition provides an audited architectural blueprint anchored to $74$ verified source locations, not a textbook replacement for every intermediate lemma.
+  \item \textbf{Trusted Computing Base and Toolchain Longevity:} Although both \code{Theorems.Abc} and \code{Theorems.Riemann} use only standard Lean~4 foundations (\code{propext}, \code{Classical.choice}, \code{Quot.sound}) and zero custom statement definitions, long-term reproducibility depends on the availability of the pinned Lean~4.36.0 toolchain and Mathlib \code{fc4f59e5} cache. Packaging both cones with PBOM~v1.1.0 manifests and GitHub continuous-integration checks mitigates provenance drift; full Nix/Docker containerization remains future engineering work.
+  \item \textbf{Non-Constructivity and Double-Exponential Constants:} Pillars~1--4 rely heavily on classical choice, compactness, ultralimits, and Markov--Kakutani fixed points. Even though the resulting constant $K = \exp(2^{2^{12n+89}})$ is completely explicit and machine-checked, it is astronomical compared to conjectured polynomial-in-$\varepsilon^{-1}$ bounds and cannot be used for direct numerical searches of \emph{abc} triples.
+  \item \textbf{Relation to Concurrent December~2026 Literature:} This work complements several concurrent analyses: Rubinstein's monograph-length overview of all $41$ theorems in \code{lsernau/abc-lean}~\cite{rubinstein2026}; Eto's axiomatic study of Arithmetic Tensor Geometry comparing Alp\"oge's framework with parallel OpenAI proofs~\cite{eto2026}; Sutherland's MIT eight-checker portal and \emph{Further Theorems} bridge audit~\cite{sutherland2026,sutherland2026bridges}; automated proof-corpus indexing and audit frameworks including \emph{Gleaner}~\cite{shen2026gleaner}, \emph{HyperLean}~\cite{yao2026hyperlean}, and the \emph{Riemann Proof Atlas}~\cite{hassanat2026atlas}; and our own prior extractions of the November~2026 \code{CorGK} cone~\cite{aksoy2026corgk}, the PBOM~v1.1.0 provenance standard~\cite{aksoy2026pbom}, and the Branch~II Witt vanishing plus unported \emph{Further} Diophantine cones~\cite{aksoy2026abcfurther}.
+  \item \textbf{Scope Boundary on Further Theorems:} Our Tier~1 locally compiled and six-checker certified packages cover both \code{Theorems.Abc} ($597$ files) and \code{Theorems.Riemann} ($542$ files) in full. Extending the same local certification and constant-tracking exposition to Vojta's conjecture in higher dimension (\code{Theorems.Vojta}, $757$ files), effective Mordell (\code{Theorems.Mordell}, $874$ files), or Zilber--Pink (\code{Theorems.ZilberPink}, $1{,}757$ files) is left for future work.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Stripping away $1{,}914$ unrelated files from \code{lsernau/abc-lean} exposes a remarkably clean mathematical spine behind the machine-checked \emph{abc} conjecture.
+Every mystery in the architecture resolves into a concrete mechanism once read in order: Cantor diagonalization creates a non-tree tensor functional; dilation homogeneity turns minimality into a tensor Liouville inequality; curved norm geometry generates Gaussian log volumes; Markov--Kakutani averaging produces the invariant Schmidt height $\eta$ of an adelic model; Harder--Narasimhan saturation on $\PP^1(\Fpbar)$ unrolls mod-$p$ digits into a spectral measure with a Witt-vector action; level-$s$ cutting lifts full-norm digit filtrations back to characteristic zero; mixed-radix binary and ternary interpolants cancel spurious denominators; and Witt jet elimination transforms a $512(l+3)$-vs.-$2900$ auxiliary polynomial count into a pole-free contradiction yielding $K = \exp(2^{2^{12n+89}})$.
+
+Equally illuminating is the bifurcation right after Step~6(a): $490$ shared files serve both Diophantine geometry and analytic number theory, with just $52$ additional files deriving the Riemann hypothesis via a prime-ladder Castelnuovo--Severi inequality, now likewise independently built and certified across all six external checkers.
+Three natural mathematical questions stand out for human researchers inspecting this blueprint.
+First, can the non-constructive Markov--Kakutani and ultralimit steps in Pillars~1--4 be simplified or replaced by a more direct categorical construction of an adelic model, along the lines initiated by Eto~\cite{eto2026}?
+Second, how tightly can the exponent $12n + 89$ in $K = \exp(2^{2^{12n+89}})$ be reduced by tightening the crude powers $2^{35}$, $2^{21}$, and $2^{48}$ in \code{WittVanishing/Range.lean} and \code{WittVanishingOnLine.lean} without altering the eight-pillar architecture?
+Third, does the clean $490$-file interface of \code{FiltrationCone} admit direct generalizations to higher-rank automorphic $L$-functions or sharper effective versions of Vojta's conjecture?
+We hope this line-anchored roadmap and our pair of independently verified minimal packages give mathematicians a reliable, inspectable starting point to explore those questions.
+
+\appendix
+
+\section{Eight-Pillar and Step~7 Verified Source-Anchor Ledger}
+\label{app:anchors}
+
+Tables~\ref{tab:anchors-a}--\ref{tab:anchors-c} collect a curated subset of the $74$ machine-verified source anchors recorded in \code{ABC\_8PILLAR\_ANCHOR\_LEDGER.json} against \code{lsernau/abc-lean} (commit \code{6b1a33c1a329}).
+Every \code{file:line} pair and declaration identifier in these tables and throughout the manuscript is automatically checked against the read-only source tree by \code{verify\_abc\_paper\_numbers.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{Verified source anchors for Foundations and Pillars~1--3 (\code{lsernau/abc-lean}, commit \code{6b1a33c1a329}).}
+\label{tab:anchors-a}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\textwidth}{@{}L{0.85cm}L{5.3cm}L{5.1cm}Y@{}}
+\toprule
+Pillar & File and Line Anchor & Declaration & Architectural Role \\
+\midrule
+Fnd. & \code{src/New/Foundations/RankModule/Premodule.lean:88} & \code{Premodule} & Element-free modular linear algebra \\
+Fnd. & \code{src/New/Foundations/RankModule/Premodule.lean:247} & \code{dist\_mapSup\_add\_dist\_infComap\_le} & Contraction of image/preimage \\
+1 & \code{src/New/Seed/Tensor/Functional.lean:113} & \code{Functional} & Multiplicative tensor functional \\
+1 & \code{src/New/Seed/Tensor/Functional.lean:355} & \code{HasNonTreeFunctional} & Four-point tree-metric violation \\
+1 & \code{src/New/Seed/Tensor/Duality.lean:244} & \code{rel\_of\_forall\_lt} & Asymptotic-spectrum duality \\
+1 & \code{src/New/Seed/Diagonalization/NoVertexReduction.lean:116} & \code{not\_reducesVertices\_twice} & Double-reduction Cantor diagonal \\
+1 & \code{src/New/Seed/Diagonalization/NoVertexReduction.lean:186} & \code{exists\_not\_reducesVertices} & Refutation of arbitrary compression \\
+1 & \code{src/New/Seed/Main.lean:95} & \code{reducesVertices\_of\_not\_hasNonTreeFunctional} & Iterated vertex reduction \\
+1 & \code{src/New/Seed/Main.lean:116} & \code{hasNonTreeFunctional} & Main theorem of Step~1 (Seed) \\
+2 & \code{src/New/Model/Geodesic/Basic.lean:84} & \code{GeodesicFunctional} & Normed-plane tensor functional \\
+2 & \code{src/New/Model/Geodesic/Basic.lean:140} & \code{IsHomogeneous} & Dilation homogeneity ($t$-th power) \\
+2 & \code{src/New/Model/Geodesic/Basic.lean:184} & \code{IsCurved} & Quadratic norm curvature $\nu(x,1)$ \\
+2 & \code{src/New/Model/Geodesic/Main.lean:91} & \code{GeodesicFunctional.ObeysLiouville} & Adelic tensor Liouville predicate \\
+2 & \code{src/New/Model/Geodesic/Main.lean:100} & \code{Functional.IsMinimal.obeysLiouville} & Tensor power trick on minimal $F$ \\
+2 & \code{src/New/Model/Geodesic/Main.lean:133} & \code{exists\_obeysLiouville} & Main theorem of Step~2 \\
+3 & \code{src/New/Model/Gaussian/Model/Basic.lean:66} & \code{GaussianModel} & Equivariant dim-$1$ filtrations \\
+3 & \code{src/New/Model/Gaussian/ProductFormula/Defs.lean:137} & \code{LocalLogVolumeFamily} & Global $J$ + local $\Delta_\pfrak$ family \\
+3 & \code{src/New/Model/Gaussian/Main.lean:134} & \code{LocalLogVolumeFamily.nonempty} & Main theorem of Step~3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verified source anchors for the shared core Pillars~4, 5, and~6(a) (\code{lsernau/abc-lean}, commit \code{6b1a33c1a329}).}
+\label{tab:anchors-b}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\textwidth}{@{}L{0.85cm}L{5.3cm}L{5.1cm}Y@{}}
+\toprule
+Pillar & File and Line Anchor & Declaration & Architectural Role \\
+\midrule
+4 & \code{src/New/Model/Adelic/Defs.lean:52} & \code{AdelicModel} & ``The Definition'': lattices + $\eta$ \\
+4 & \code{src/New/Model/Adelic/Lattices/Hadamard.lean:185} & \code{hadamardBound} & Zero not built at negative price \\
+4 & \code{src/New/Model/Adelic/Degree/Existence.lean:82} & \code{exists\_invariant\_height} & Markov--Kakutani invariant $\eta$ \\
+4 & \code{src/New/Model/Adelic/Degree/SlopeInequality.lean:317} & \code{boxDeg} & Arakelov-type box degree \\
+4 & \code{src/New/Model/Adelic/Degree/SlopeInequality.lean:374} & \code{bddAbove\_boxDeg} & Uniform upper bound on $\boxdeg$ \\
+4 & \code{src/New/Model/Adelic/Degree/SlopeInequality.lean:405} & \code{height} & Lov\'asz filtration height \\
+4 & \code{src/New/Model/Adelic/Degree/SlopeInequality.lean:428} & \code{slope\_inequality} & Bost-style supermodular slope law \\
+4 & \code{src/New/Model/Adelic/Pencil/Capacity.lean:443} & \code{capacity\_bound} & Pencil capacity bound on $\PP^1$ \\
+4 & \code{src/New/Model/Adelic/Pencil/Law.lean:397} & \code{height\_fibre\_harderNarasimhanFiltration\_le} & Far-point fractional pencil law \\
+4 & \code{src/New/Model/Adelic/Main.lean:83} & \code{AdelicModel.nonempty} & Main theorem of Step~4 \\
+5 & \code{src/New/ModP/Family/Lattice.lean:42} & \code{IsSelfAbsorbing} & Self-absorbing mod-$p$ families \\
+5 & \code{src/New/ModP/Saturation/Least.lean:96} & \code{isLeast\_leastSaturating} & HN rounding up to $p^\ZZ$ \\
+5 & \code{src/New/ModP/SpectralMeasure/Main.lean:105} & \code{exists\_spectralMeasure} & Main theorem of Step~5 \\
+5 & \code{src/New/ModP/SpectralMeasure/Laws.lean:192} & \code{inner\_filtration} & Digit $L^2(d\mu/\mu)$ isometry \\
+5 & \code{src/New/ModP/SpectralMeasure/OsculatingCurve.lean:391} & \code{exists\_isTeichmullerAction\_unit} & $W_p(\Fpbar)$ Teichm\"uller action \\
+5 & \code{src/New/ModP/SpectralMeasure/OsculatingCurve.lean:625} & \code{le\_inner\_taylorFlag\_fibre\_hnFiltration} & Taylor flag vs.\ HN fiber bound \\
+6a & \code{src/New/Lift/FiltrationCone/Defs.lean:135} & \code{FiltrationCone} & CAT(0) ultrapower cone over $F$ \\
+6a & \code{src/New/Lift/FullNorm/Main.lean:457} & \code{eventually\_lifts} & Uniform-vector lift theorem \\
+6a & \code{src/New/Lift/FullNorm/Main.lean:476} & \code{HasFullNorm.reduce\_digitPoint} & Characteristic-zero full-norm lift \\
+6a & \code{src/New/Lift/FullNorm/Interpolation.lean:117} & \code{fibre\_hnFiltration\_eq\_coneAdd} & HN interpolation in char.\ $0$ \\
+6a & \code{src/New/Lift/Height/Lipschitz.lean:115} & \code{lipschitzHeight\_nonneg} & Nonnegative height $H_\Lambda \ge 0$ \\
+6a & \code{src/New/Lift/Height/Lipschitz.lean:555} & \code{lipschitzHeight\_inf\_add\_sup\_le} & Submodularity with local pairings \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Verified source anchors for Pillars~6(b)--8 and the Step~7 \code{Theorems.Riemann} bridge (\code{lsernau/abc-lean}, commit \code{6b1a33c1a329}).}
+\label{tab:anchors-c}
+\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\textwidth}{@{}L{0.85cm}L{5.3cm}L{5.1cm}Y@{}}
+\toprule
+Pillar & File and Line Anchor & Declaration & Architectural Role \\
+\midrule
+6b & \code{src/New/WittVanishing/FractionHeight/Main.lean:49} & \code{htSubExcess\_le\_of\_two\_centres} & Coprime $2^a$/$3^b$ cancellation \\
+6b & \code{src/New/WittVanishing/FractionHeight/Main.lean:285} & \code{SmallInterpolants.ht\_sub\_pair\_le} & Main fraction height bound \\
+7 & \code{src/New/WittVanishing/Atlas/Basic.lean:82} & \code{ChartFamily} & Polynomial chart family interface \\
+7 & \code{src/New/WittVanishing/Atlas/Basic.lean:209} & \code{VanishingChain} & Char.-$p$ Witt vanishing chain \\
+7 & \code{src/New/WittVanishing/Gluing/Pullback.lean:209} & \code{clearsPoles\_gluedSystem\_of\_clearsPoles} & Stage~A chart gluing \\
+7 & \code{src/New/WittVanishing/OneDenominator/Main.lean:66} & \code{hasVanishing\_of\_smallInterpolants} & Stage~B one-denominator rounds \\
+7 & \code{src/New/WittVanishing/JetDuality/Main.lean:115} & \code{exists\_jetDuality} & Stage~C Dirac-mass jet duality \\
+7 & \code{src/New/WittVanishing/FiltrationLiouville/Main.lean:212} & \code{liouville\_inequality\_filtration} & Stage~D filtration Liouville \\
+7 & \code{src/New/WittVanishing/Main.lean:166} & \code{Atlas.exists\_vanishingChain} & Main Witt vanishing theorem \\
+7 & \code{src/New/WittVanishing/Main.lean:228} & \code{Atlas.affineAbsLogHeight\_lt} & Pole-free height bound corollary \\
+8 & \code{src/New/Vojta/Abc/AuxiliaryPolynomial.lean:92} & \code{exists\_isAuxiliary\_two\_pow} & Aux.\ poly.\ ($D=512(l+3)$) \\
+8 & \code{src/New/WittVanishing/JetElimination/Main.lean:410} & \code{jet\_elimination} & Higher Witt-coord.\ elimination \\
+8 & \code{src/New/Vojta/Abc/WittVanishingOnLine.lean:444} & \code{clearsPoles} & Cauchy estimate on Witt disc \\
+8 & \code{src/New/Vojta/Abc/WittVanishingOnLine.lean:637} & \code{mul\_absLogHeight}$_1$\code{\_lt\_mul\_logRadical\_add} & Common $\PP^1$ inequality \\
+8 & \code{src/New/Vojta/Abc/SlopeOne.lean:49} & \code{formBounds} & Slope-one parameter tuple \\
+8 & \code{src/New/Vojta/Abc/SlopeOne.lean:174} & \code{abc\_inequality\_slope\_one} & Uniform number-field \emph{abc} \\
+8 & \code{src/New/Vojta/Abc/Rational.lean:53} & \code{le\_exp\_mul\_radical\_rpow} & Explicit rational \emph{abc} bound \\
+8 & \code{src/Theorems/Abc.lean:31} & \code{abc\_explicit} & Pure-Mathlib $K = \exp(2^{2^{12n+89}})$ \\
+St.~7 & \code{src/New/Zeta/CastelnuovoSeveri.lean:111} & \code{exists\_castelnuovoSeveri} & Prime Castelnuovo--Severi \\
+St.~7 & \code{src/New/Zeta/RiemannHypothesis/Main.lean:35} & \code{NumberField.riemannHypothesis} & Dedekind zeta RH \\
+St.~7 & \code{src/Theorems/Riemann.lean:21} & \code{riemannHypothesis} & Pure-Mathlib RH \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\raggedbottom
+\begin{thebibliography}{42}
+
+\bibitem{sernau2026abc}
+L.~Sernau (Anthropic, PBC), \emph{\code{abc-lean}: abc, Riemann, Vojta and related theorems in Lean~4} (\cmd{Apache-2.0}, commit~\code{6b1a33c1a329}), \url{https://github.com/lsernau/abc-lean}, December~2026.
+
+\bibitem{sutherland2026}
+A.~V.~Sutherland and L.~Alp\"oge, \emph{\code{alpoge-anon-claude}: Readable edition, verification record, and 60 standalone Further Theorems} (\cmd{Apache-2.0}, commit~\code{d4095ece07ab}), \url{https://github.com/AndrewVSutherland/alpoge-anon-claude} and \url{https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html}, December~2026.
+
+\bibitem{sutherland2026bridges}
+A.~V.~Sutherland, \emph{Lean verification of \code{lsernau/abc-lean} and Bridges to Further Theorems}, MIT verification hub, \url{https://math.mit.edu/~drew/abc-lean/bridges/}, December~20, 2026.
+
+\bibitem{rubinstein2026}
+M.~O.~Rubinstein, \emph{Forty-one theorems: the object behind them, and the proofs in outline}, University of Waterloo exposition of \code{lsernau/abc-lean}, \url{https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/}, December~2026.
+
+\bibitem{eto2026}
+T.~Eto, \emph{The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alp\"oge and OpenAI}, \href{https://arxiv.org/abs/2612.39031}{\cmd{arXiv:2612.39031}}, December~2026.
+
+\bibitem{schiller2026}
+E.~Schiller, \emph{Does a Trivially True Predicate Invalidate a Kernel-Checked Proof? An Independent Build and Dependency Audit of the Alp\"oge Lean Archive for the Riemann Hypothesis}, \href{https://arxiv.org/abs/2611.37492}{\cmd{arXiv:2611.37492}}, November~2026.
+
+\bibitem{shen2026gleaner}
+K.~Shen, J.~Shi, and Y.~Gan, \emph{Gleaner: A Searchable Catalogue of What a Large AI-Written Proof Leaves Behind}, \href{https://arxiv.org/abs/2612.18066}{\cmd{arXiv:2612.18066}}, December~2026.
+
+\bibitem{yao2026hyperlean}
+L.~Yao, \emph{HyperLean: Learning to Extract and Compose from Multi-Corpus Lean~4 Proof Hypergraphs}, \href{https://arxiv.org/abs/2612.15368}{\cmd{arXiv:2612.15368}}, December~2026.
+
+\bibitem{hassanat2026atlas}
+A.~B.~Hassanat, \emph{The Riemann Proof Atlas: Organising a Distributed Human Audit of a Formalised Proof}, \href{https://arxiv.org/abs/2612.08225}{\cmd{arXiv:2612.08225}}, December~2026.
+
+\bibitem{aksoy2026pbom}
+K.~E.~Aksoy, \emph{Proof Bill of Materials (PBOM~v1.1): A Machine-Verifiable Provenance, Licensing, and Multi-Checker Attestation Profile for Formal Mathematical Artifacts}, Zenodo v1.1.0, \href{https://doi.org/10.5281/zenodo.25589155}{\cmd{doi:10.5281/zenodo.25589155}}, December~2026.
+
+\bibitem{aksoy2026corgk}
+K.~E.~Aksoy, \emph{Standalone Lean~4 Extraction, Architectural Map, and Line-Anchored Exposition of the $\mathrm{U}(3)$ Lifting, $\mathrm{GSp}_4$ $\mathrm{Sha}$-Tangent, Cyclotomic Inertia, and Polynomial Selmer Bounds (\code{CorGK}) from Alp\"oge's Original Archive}, Zenodo v1.2.0, \href{https://doi.org/10.5281/zenodo.25589875}{\cmd{doi:10.5281/zenodo.25589875}}, December~2026.
+
+\bibitem{aksoy2026abcfurther}
+K.~E.~Aksoy, \emph{Minimal-Cone Extractions of the Witt Vanishing Engine and Selected Further Diophantine Theorems (Morton--Silverman, Erd\H{o}s--Ulam, and B\"uchi) from the December~2026 \emph{abc} Lean~4 Releases}, Zenodo v1.1.0, \href{https://doi.org/10.5281/zenodo.25590044}{\cmd{doi:10.5281/zenodo.25590044}}, December~2026.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, \emph{The Lean~4 Theorem Prover and Programming Language}, in Automated Deduction -- CADE~28, LNCS vol.~12699, Springer, 2021, pp.~625--635, \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\cmd{doi:10.1007/978-3-030-79876-5\_37}}.
+
+\bibitem{mathlib2020}
+The mathlib Community, \emph{The Lean Mathematical Library}, in Proc.\ 9th ACM SIGPLAN Int.\ Conf.\ on Certified Programs and Proofs (CPP~2020), ACM, 2020, pp.~367--381, \href{https://doi.org/10.1145/3372885.3373824}{\cmd{doi:10.1145/3372885.3373824}}.
+
+\bibitem{bailey2026nanoda}
+C.~Bailey (\code{ammkrn}), \emph{\code{nanoda\_lib} / \code{nanoda\_bin}: An Independent Type Checker for Lean~4 in Rust}, \url{https://github.com/ammkrn/nanoda_lib}, 2021--2026.
+
+\bibitem{leanfro2026conron}
+Lean~FRO, \emph{\code{con-leche} (verified external Lean~4 checker) and \code{con-ron} (its Rust port)}, shipped in \code{leanprover/lean4:v4.36.0}, \url{https://github.com/leanprover/con-leche} and \url{https://github.com/leanprover/con-ron}, 2026.
+
+\bibitem{carneiro2024lean4lean}
+M.~Carneiro, \emph{Lean4Lean: Verifying a Typechecker for Lean, in Lean}, \href{https://arxiv.org/abs/2403.14064}{\cmd{arXiv:2403.14064}}, 2024--2026.
+
+\bibitem{barker2022fair4rs}
+M.~Barker et~al., \emph{Introducing the FAIR Principles for research software}, Scientific Data \textbf{9} (2022), 622, \href{https://doi.org/10.1038/s41597-022-01710-x}{\cmd{doi:10.1038/s41597-022-01710-x}}.
+
+\bibitem{masser1985}
+D.~W.~Masser, \emph{Open problems}, in Proc.\ Symposium on Analytic Number Theory (W.~W.~L.~Chen, ed.), Imperial College, London, 1985.
+
+\bibitem{oesterle1988}
+J.~Oesterl\'e, \emph{Nouvelles approches du ``th\'eor\`eme'' de Fermat}, S\'eminaire Bourbaki, Exp.\ No.~694, Ast\'erisque \textbf{161--162} (1988), 165--186.
+
+\bibitem{mochizuki2021iut}
+S.~Mochizuki, \emph{Inter-universal Teichm\"uller Theory~I--IV}, Publ.\ Res.\ Inst.\ Math.\ Sci.\ \textbf{57} (2021), no.~1 (I: 3--207, II: 209--401, III: 403--626, IV: 627--723; originally RIMS Preprints 1756--1759, August 2012), \href{https://doi.org/10.4171/prims/57-1-1}{\cmd{doi:10.4171/prims/57-1-1}}, \href{https://doi.org/10.4171/prims/57-1-2}{\cmd{doi:10.4171/prims/57-1-2}}, \href{https://doi.org/10.4171/prims/57-1-3}{\cmd{doi:10.4171/prims/57-1-3}}, \href{https://doi.org/10.4171/prims/57-1-4}{\cmd{doi:10.4171/prims/57-1-4}}.
+
+\bibitem{scholze2018whyabc}
+P.~Scholze and J.~Stix, \emph{Why abc is still a conjecture}, Report, Universit\"at Bonn and Goethe--Universit\"at Frankfurt, 2018, 10~pp., \url{https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf}.
+
+\bibitem{stothers1981}
+W.~W.~Stothers, \emph{Polynomial identities and Hauptmoduln}, Q.\ J.\ Math.\ \textbf{32} (1981), no.~3, 349--370, \href{https://doi.org/10.1093/qmath/32.3.349}{\cmd{doi:10.1093/qmath/32.3.349}}.
+
+\bibitem{mason1984}
+R.~C.~Mason, \emph{Diophantine Equations over Function Fields}, LMS Lecture Note Series, vol.~96, Cambridge University Press, 1984, \href{https://doi.org/10.1017/CBO9780511752490}{\cmd{doi:10.1017/CBO9780511752490}}.
+
+\bibitem{cantor1891}
+G.~Cantor, \emph{\"Uber eine elementare Frage der Mannigfaltigkeitslehre}, Jahresber.\ Deutsch.\ Math.-Verein.\ \textbf{1} (1890/91), 75--78.
+
+\bibitem{liouville1851}
+J.~Liouville, \emph{Sur des classes tr\`es-\'etendues de quantit\'es dont la valeur n'est ni alg\'ebrique, ni m\^eme r\'eductible \`a des irrationnelles alg\'ebriques}, J.\ Math.\ Pures Appl.\ (1) \textbf{16} (1851), 133--142.
+
+\bibitem{strassen1988}
+V.~Strassen, \emph{The asymptotic spectrum of tensors}, J.\ Reine Angew.\ Math.\ \textbf{384} (1988), 102--152, \href{https://doi.org/10.1515/crll.1988.384.102}{\cmd{doi:10.1515/crll.1988.384.102}}.
+
+\bibitem{wigderson2026}
+A.~Wigderson and J.~Zuiddam, \emph{Asymptotic spectra: Theory, applications and extensions}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), no.~2, 199--331, \href{https://doi.org/10.1090/bull/1880}{\cmd{doi:10.1090/bull/1880}}.
+
+\bibitem{arakelov1974}
+S.~Ju.~Arakelov, \emph{Intersection theory of divisors on an arithmetic surface}, Math.\ USSR-Izv.\ \textbf{8} (1974), no.~6, 1167--1180.
+
+\bibitem{schmidt1967}
+W.~M.~Schmidt, \emph{On heights of algebraic subspaces and diophantine approximations}, Ann.\ of Math.\ (2) \textbf{85} (1967), no.~3, 430--472, \href{https://doi.org/10.2307/1970352}{\cmd{doi:10.2307/1970352}}.
+
+\bibitem{bost1996}
+J.-B.~Bost, \emph{Intrinsic heights of stable varieties and abelian varieties}, Duke Math.\ J.\ \textbf{82} (1996), no.~1, 21--70, \href{https://doi.org/10.1215/S0012-7094-96-08202-2}{\cmd{doi:10.1215/S0012-7094-96-08202-2}}.
+
+\bibitem{bost2001}
+J.-B.~Bost, \emph{Algebraic leaves of algebraic foliations over number fields}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{93} (2001), 161--221, \href{https://doi.org/10.1007/s10240-001-8191-3}{\cmd{doi:10.1007/s10240-001-8191-3}}.
+
+\bibitem{hahn1927}
+H.~Hahn, \emph{\"Uber lineare Gleichungssysteme in linearen R\"aumen}, J.\ Reine Angew.\ Math.\ \textbf{157} (1927), 214--229, \href{https://doi.org/10.1515/crll.1927.157.214}{\cmd{doi:10.1515/crll.1927.157.214}}.
+
+\bibitem{kakutani1938}
+S.~Kakutani, \emph{Two fixed-point theorems concerning bicompact convex sets}, Proc.\ Imp.\ Acad.\ Tokyo \textbf{14} (1938), no.~7, 242--245.
+
+\bibitem{hardernarasimhan1975}
+G.~Harder and M.~S.~Narasimhan, \emph{On the cohomology groups of moduli spaces of vector bundles on curves}, Math.\ Ann.\ \textbf{212} (1975), no.~3, 215--248, \href{https://doi.org/10.1007/BF01357141}{\cmd{doi:10.1007/BF01357141}}.
+
+\bibitem{witt1937}
+E.~Witt, \emph{Zyklische K\"orper und Algebren der Charakteristik $p$ vom Grad $p^n$. Struktur diskret bewerteter perfekter K\"orper mit vollkommenem Restklassenk\"orper der Charakteristik $p$}, J.\ Reine Angew.\ Math.\ \textbf{176} (1937), 126--140, \href{https://doi.org/10.1515/crll.1937.176.126}{\cmd{doi:10.1515/crll.1937.176.126}}.
+
+\bibitem{vojta1987}
+P.~Vojta, \emph{Diophantine Approximations and Value Distribution Theory}, Lecture Notes in Mathematics, vol.~1239, Springer, Berlin--Heidelberg, 1987, \href{https://doi.org/10.1007/BFb0072989}{\cmd{doi:10.1007/BFb0072989}}.
+
+\bibitem{weil1948}
+A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en d\'eduisent}, Actualit\'es Sci.\ Ind., no.~1041, Hermann, Paris, 1948.
+
+\bibitem{bombieri1974}
+E.~Bombieri, \emph{Counting points on curves over finite fields (d'apr\`es S.~A.~Stepanov)}, S\'eminaire Bourbaki, Vol.~1972/73, Exp.\ No.~430, Lecture Notes in Math.\ vol.~383, Springer, 1974, pp.~234--241.
+
+\bibitem{riemann1859}
+B.~Riemann, \emph{Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\"osse}, Monatsber.\ K\"onigl.\ Preuss.\ Akad.\ Wiss.\ Berlin (1859), 671--680.
+
+\bibitem{landau1905}
+E.~Landau, \emph{\"Uber einen Satz von Tschebyschef}, Math.\ Ann.\ \textbf{61} (1905), 527--550.
+
+\bibitem{hecke1917}
+E.~Hecke, \emph{\"Uber die Zetafunktion beliebiger algebraischer Zahlk\"orper}, Nachr.\ Ges.\ Wiss.\ G\"ottingen, Math.-Phys.\ Kl.\ (1917), 77--89.
+
+\end{thebibliography}
+
+\end{document}

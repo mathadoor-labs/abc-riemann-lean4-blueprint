@@ -1,0 +1,254 @@
+{
+  "certificate_type": "RIEMANN_COMPLETE_MINIMAL_CONE_MULTI_CHECKER_AND_PBOM_V1_1_0",
+  "generated_utc": "2026-12-30T04:27:10Z",
+  "host": {
+    "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "arch": "x86_64",
+    "cpu_count": 24,
+    "gpu_vram_used_mib": 0
+  },
+  "upstream": {
+    "repo": "lsernau/abc-lean",
+    "commit": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+    "license": "Apache-2.0",
+    "pre_extract": {
+      "external_abc_lean": {
+        "repo_path": "external/abc-lean",
+        "git_head": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+        "git_status_porcelain": "",
+        "zero_byte_mutation_verified": true,
+        "checked_utc": "2026-12-30T04:09:16Z"
+      },
+      "abc_complete_cone_ro": {
+        "dir_path": "abc_complete_cone",
+        "sha256sums_file": "abc_complete_cone/SHA256SUMS.txt",
+        "sha256sums_sha256": "e71573b1ba9bd1df780cb9af2cfffa9ae5b65465a67dea47993431c3d9ac86e2",
+        "entries_verified": 612,
+        "status": "OK",
+        "zero_byte_mutation_verified": true,
+        "checked_utc": "2026-12-30T04:09:16Z"
+      }
+    },
+    "post_verify": {
+      "external_abc_lean": {
+        "repo_path": "external/abc-lean",
+        "git_head": "6b1a33c1a32933e35fb9584b09ac00f74f4eea16",
+        "git_status_porcelain": "",
+        "zero_byte_mutation_verified": true,
+        "checked_utc": "2026-12-30T04:27:10Z"
+      },
+      "abc_complete_cone_ro": {
+        "dir_path": "abc_complete_cone",
+        "sha256sums_file": "abc_complete_cone/SHA256SUMS.txt",
+        "sha256sums_sha256": "e71573b1ba9bd1df780cb9af2cfffa9ae5b65465a67dea47993431c3d9ac86e2",
+        "entries_verified": 612,
+        "status": "OK",
+        "zero_byte_mutation_verified": true,
+        "checked_utc": "2026-12-30T04:27:10Z"
+      }
+    }
+  },
+  "cone": {
+    "package_dir": "riemann_complete_cone/cone_theorems_riemann",
+    "root_module": "Theorems.Riemann",
+    "certified_declarations": [
+      "Theorems.riemannHypothesis",
+      "Theorems.generalizedRiemannHypothesis",
+      "Theorems.extendedRiemannHypothesis",
+      "Theorems.extendedRiemannHypothesis_entire",
+      "Theorems.exists_continuation_dedekindZeta"
+    ],
+    "exact_mathlib_root_RiemannHypothesis_identity": true,
+    "lean_toolchain": "leanprover/lean4:v4.36.0",
+    "source_file_count": 542,
+    "shared_with_theorems_abc_files": 490,
+    "riemann_only_files": 52,
+    "nonempty_loc": 101270,
+    "max_dag_depth": 28,
+    "tree_sha256": "9d022b6619a58a4fe33e3b8cadb7b3a97f37bffd8ef674aef8c6bea4f1c5a989"
+  },
+  "build": {
+    "generated_utc": "2026-12-30T04:14:57Z",
+    "lean_num_threads": 16,
+    "cmd": "systemd-inhibit --what=idle:sleep:handle-lid-switch --why=Riemann-Cone-Build lake build Theorems.Riemann AuditCheck",
+    "rc": 0,
+    "status": "PASS",
+    "elapsed_s": 312.42,
+    "peak_rss_kb": 7733476,
+    "peak_rss_mib": 7552.22,
+    "stdout_tail": "\u2714 [19322/19336] Built New.Zeta.HeightUpperBound.Main (2.7s)\n\u2714 [19324/19336] Built New.Zeta.CastelnuovoSeveri (2.4s)\n\u2714 [19326/19336] Built New.Zeta.RiemannHypothesis.ErrorTerms (2.6s)\n\u2714 [19328/19336] Built New.Zeta.RiemannHypothesis.Main (1.0s)\n\u2714 [19330/19336] Built Theorems.Bridge.CyclotomicZeta (2.4s)\n\u2714 [19332/19336] Built Theorems.Riemann (2.0s)\n\u2139 [19334/19336] Built AuditCheck (2.0s)\ninfo: AuditCheck.lean:8:0: Theorems.riemannHypothesis : RiemannHypothesis\ninfo: AuditCheck.lean:9:0: def RiemannHypothesis : Prop :=\n\u2200 (s : \u2102), riemannZeta s = 0 \u2192 (\u00ac\u2203 n, s = -2 * (\u2191n + 1)) \u2192 s \u2260 1 \u2192 s.re = 1 / 2\ninfo: AuditCheck.lean:11:0: 'Theorems.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:12:0: 'Theorems.generalizedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:13:0: 'Theorems.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:14:0: 'Theorems.extendedRiemannHypothesis_entire' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: AuditCheck.lean:15:0: 'Theorems.exists_continuation_dedekindZeta' depends on axioms: [propext, Classical.choice, Quot.sound]\nBuild completed successfully (19336 jobs).",
+    "stderr_tail": ""
+  },
+  "export": {
+    "path": "riemann_complete_cone/exports/riemann_complete.ndjson",
+    "bytes": 1256113999,
+    "lines": 23040813,
+    "declarations_exported": 116911,
+    "non_quot_declarations_exported": 116907,
+    "quot_declarations_exported": 4,
+    "total_equals_non_quot_plus_4_quot": true,
+    "decl_counts_by_kind": {
+      "axiom": 3,
+      "def": 20730,
+      "thm": 94519,
+      "opaque": 2,
+      "quot": 4,
+      "inductive": 1653,
+      "ctor": 0,
+      "recursor": 0
+    },
+    "sha256": "bc09d2390c4854efdbe77edf422075e9216db2f71498138dd17607b85969fcf5",
+    "elapsed_s": 39.37
+  },
+  "multi_checker": {
+    "checkers_passed": "6/6",
+    "all_passed": true,
+    "axioms_observed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "standard_axioms_only": true,
+    "checkers": {
+      "lean4": {
+        "checker_family": "lean4-cpp",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean",
+        "binary_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "cmd": "lake env lean AuditCheck.lean",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 2.16,
+        "peak_rss_kb": 7245640,
+        "peak_rss_mib": 7075.82,
+        "axioms_by_declaration": {
+          "Theorems.riemannHypothesis": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.generalizedRiemannHypothesis": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.extendedRiemannHypothesis": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.extendedRiemannHypothesis_entire": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "Theorems.exists_continuation_dedekindZeta": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "observed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "standard_axioms_only": true,
+        "exact_mathlib_root_RiemannHypothesis_identity": true,
+        "stdout_tail": "Theorems.riemannHypothesis : RiemannHypothesis\ndef RiemannHypothesis : Prop :=\n\u2200 (s : \u2102), riemannZeta s = 0 \u2192 (\u00ac\u2203 n, s = -2 * (\u2191n + 1)) \u2192 s \u2260 1 \u2192 s.re = 1 / 2\n'Theorems.riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Theorems.generalizedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Theorems.extendedRiemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Theorems.extendedRiemannHypothesis_entire' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Theorems.exists_continuation_dedekindZeta' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "leanchecker_default": {
+        "checker_family": "lean4-cpp-export",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker",
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker --from-export riemann_complete_cone/exports/riemann_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 198.45,
+        "peak_rss_kb": 1914924,
+        "peak_rss_mib": 1870.04,
+        "stdout_tail": "Lean default kernel accepts the solution",
+        "stderr_tail": ""
+      },
+      "leanchecker_paranoid": {
+        "checker_family": "lean4-cpp-paranoid",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid",
+        "binary_sha256": "cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/leanchecker-paranoid --from-export riemann_complete_cone/exports/riemann_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 236.04,
+        "peak_rss_kb": 2205544,
+        "peak_rss_mib": 2153.85,
+        "stdout_tail": "Lean default kernel accepts the solution",
+        "stderr_tail": ""
+      },
+      "nanoda_rust": {
+        "checker_family": "rust-nanoda",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin",
+        "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/nanoda_bin riemann_complete_cone/exports/nanoda_riemann_complete.json",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 128.49,
+        "peak_rss_kb": 1323760,
+        "peak_rss_mib": 1292.73,
+        "stdout_tail": "",
+        "stderr_tail": ""
+      },
+      "con_leche_verified": {
+        "checker_family": "formally-verified-con-leche",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche",
+        "binary_sha256": "a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-leche --verified --jobs=8 riemann_complete_cone/exports/riemann_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 40.15,
+        "peak_rss_kb": 2052488,
+        "peak_rss_mib": 2004.38,
+        "stdout_tail": "con-leche: accepted 116907 declarations (--verified)",
+        "stderr_tail": "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "accepted_non_quot_declarations": 116907,
+        "matches_export_non_quot_count": true
+      },
+      "con_ron_verified": {
+        "checker_family": "formally-verified-con-ron",
+        "binary": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron",
+        "binary_sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "cmd": "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin/con-ron --verified --jobs=8 riemann_complete_cone/exports/riemann_complete.ndjson",
+        "rc": 0,
+        "status": "PASS",
+        "elapsed_s": 73.62,
+        "peak_rss_kb": 3549888,
+        "peak_rss_mib": 3466.69,
+        "stdout_tail": "con-ron: accepted 116907 declarations (--verified)",
+        "stderr_tail": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "accepted_non_quot_declarations": 116907,
+        "matches_export_non_quot_count": true
+      }
+    }
+  },
+  "pbom_v1_1_0": {
+    "pbom_path": "riemann_complete_cone/cone_theorems_riemann/pbom.json",
+    "pbom_sha256": "39f254bdbb236c2f82d78adbfb011f6d7ee0c3d31d32f44204e7f0452fda2e76",
+    "spec_version": "1.1.0",
+    "in_toto_predicate_type": "https://mathadoor-labs.github.io/schemas/pbom/v1.1",
+    "tree_sha256": "9d022b6619a58a4fe33e3b8cadb7b3a97f37bffd8ef674aef8c6bea4f1c5a989",
+    "anticheat_bypass_hits": "0/12",
+    "anticheat_clean": true,
+    "vacuity_status": "CLEAN",
+    "schema_validation": {
+      "validated": true,
+      "schema_path": "pbom_v1_1_0/pbom_schema_v1_1.json",
+      "schema_sha256": "ed500a691ab7c3027c7facd62f61a1b35826e543e3a051d25c9767a91929a7d4",
+      "error_count": 0,
+      "errors": []
+    },
+    "elapsed_s": 0.6,
+    "throughput_loc_per_s": 168783.3,
+    "peak_rss_mib": 19.85
+  },
+  "public_release_path_sanitization": {
+    "sanitized": true,
+    "note": "Host-specific absolute directory prefixes replaced with portable relative/$HOME paths; all hashes, counts, timings, and RSS values preserved verbatim."
+  }
+}
