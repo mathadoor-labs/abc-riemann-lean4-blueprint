@@ -1,6 +1,8 @@
 # Eight-Pillar Line-Anchored Architectural Blueprint & Dual-Cone Six-Checker Certification of `Theorems.Abc` and `Theorems.Riemann` in Lean 4
 
-[![PBOM v1.1.0 Standard](https://img.shields.io/badge/PBOM%20v1.1.0-10.5281%2Fzenodo.25589155-teal.svg)](https://doi.org/10.5281/zenodo.25589155)
+[![DOI (Concept — Latest)](https://zenodo.org/badge/DOI/10.5281/zenodo.25786622.svg)](https://doi.org/10.5281/zenodo.25786622)
+[![Zenodo v1.0.0](https://img.shields.io/badge/Zenodo%20v1.0.0-10.5281%2Fzenodo.25786623-blue.svg)](https://doi.org/10.5281/zenodo.25786623)
+[![PBOM Standard (Concept DOI)](https://img.shields.io/badge/PBOM%20Standard-10.5281%2Fzenodo.25561538-teal.svg)](https://doi.org/10.5281/zenodo.25561538)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-blue.svg)](https://github.com/leanprover/lean4)
 [![Checkers: 12/12 PASS](https://img.shields.io/badge/Kernel%20Checkers-12%2F12%20PASS%20(6%2F6%20each)-brightgreen.svg)](./manifests/ABC_COMPLETE_VERIFICATION_CERT.json)
 [![License: CC-BY-4.0 / Apache-2.0](https://img.shields.io/badge/License-CC--BY--4.0%20%2F%20Apache--2.0-green.svg)](./LICENSE)
@@ -94,6 +96,26 @@ python3 scripts/verify_abc_paper_numbers.py \
 ```
 
 To also verify all 221 `*.lean:line` source anchor occurrences and reproduce the full dual-cone builds and 12 kernel replays locally, clone [`lsernau/abc-lean`](https://github.com/lsernau/abc-lean) at commit `6b1a33c1a32933e35fb9584b09ac00f74f4eea16` into `external/abc-lean`, install `leanprover/lean4:v4.36.0`, and run `scripts/extract_and_verify_abc_complete.py` and `scripts/extract_and_verify_riemann_complete.py`.
+
+---
+
+## Citation
+
+To always resolve to the latest version of this monograph and artifact bundle, please cite the **Zenodo Concept DOI** (`10.5281/zenodo.25786622`); for exact archival reproducibility of release `v1.0.0`, reference version DOI `10.5281/zenodo.25786623` (see [`CITATION.cff`](./CITATION.cff)):
+
+```bibtex
+@misc{aksoy2026abcriemannblueprint,
+  author       = {Aksoy, Kas{\i}m Emre},
+  title        = {An Eight-Pillar Line-Anchored Architectural Exposition of the Machine-Checked abc Conjecture Proof, ``The Definition,'' and Its Unified Riemann Hypothesis Bridge in Lean 4},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25786622},
+  url          = {https://doi.org/10.5281/zenodo.25786622},
+  note         = {Concept DOI (always resolves to latest release); Version 1.0.0 DOI: 10.5281/zenodo.25786623}
+}
+```
 
 ---
 
